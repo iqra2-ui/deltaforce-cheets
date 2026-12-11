@@ -1,184 +1,72 @@
-/** Approved ROB RUN gameplay screenshots (Supabase import). */
+/** Approved Delta Force gameplay screenshots with alt text. */
 export const mediaLibrary = [
   {
-    "id": "showcase-street-fight",
-    "src": "/images/hero/showcase-street-fight.webp",
-    "blogSrc": "/images/blog/showcase-street-fight.webp",
-    "alt": "ROB RUN street fight with ESP boxes and aim assist on rival players near parked cars",
-    "caption": "Street ESP",
-    "captionDesc": "Player boxes and soft aim in Open World"
+    id: "df-esp-loot",
+    src: "/images/hero/df-esp-loot.webp",
+    blogSrc: "/images/blog/df-esp-loot.webp",
+    alt: "Delta Force cheats ESP showing red and yellow player skeletons through walls with distance tags while ADS in a facility corridor",
+    caption: "Player ESP through walls",
+    captionDesc: "Skeleton ESP, distance labels and status tags while holding an angle",
   },
   {
-    "id": "showcase-night-overlay",
-    "src": "/images/hero/showcase-night-overlay.webp",
-    "blogSrc": "/images/blog/showcase-night-overlay.webp",
-    "alt": "ROB RUN nighttime gameplay with ESP overlays marking opponents through buildings",
-    "caption": "Night overlays",
-    "captionDesc": "Through-wall ESP after dark"
+    id: "df-aimbot-combat",
+    src: "/images/hero/df-aimbot-combat.webp",
+    blogSrc: "/images/blog/df-aimbot-combat.webp",
+    alt: "Delta Force aimbot cheat scoped in on a target with hit feedback and EXP popup during a sniper engagement",
+    caption: "Aimbot in scope view",
+    captionDesc: "Scoped aim assist with hit feedback in a live fight",
   },
   {
-    "id": "underground-police-garage",
-    "src": "/images/hero/underground-police-garage.webp",
-    "blogSrc": "/images/blog/underground-police-garage.webp",
-    "alt": "ROB RUN underground police garage showdown with ESP boxes on cops and vehicles",
-    "caption": "Garage showdown",
-    "captionDesc": "Police ESP in an underground garage"
+    id: "df-player-esp",
+    src: "/images/hero/df-player-esp.webp",
+    blogSrc: "/images/blog/df-player-esp.webp",
+    alt: "Delta Force cheats combat overlay with player ESP boxes during a Capture Sector Objectives fight in an urban trench",
+    caption: "Combat ESP overlay",
+    captionDesc: "Player ESP while pushing Capture Sector Objectives",
   },
   {
-    "id": "suburban-showdown",
-    "src": "/images/hero/suburban-showdown.webp",
-    "blogSrc": "/images/blog/suburban-showdown.webp",
-    "alt": "ROB RUN suburban showdown under bright skies with player ESP and distance tags",
-    "caption": "Suburban PvP",
-    "captionDesc": "Daytime ESP in residential streets"
+    id: "df-map-overlay",
+    src: "/images/hero/df-map-overlay.webp",
+    blogSrc: "/images/blog/df-map-overlay.webp",
+    alt: "Delta Force cheats ESP from a trench with blue and green skeleton outlines, distance tags and a red aimbot FOV circle",
+    caption: "ESP from cover",
+    captionDesc: "Skeleton ESP and FOV circle from a trench angle",
   },
   {
-    "id": "aim-assist-close",
-    "src": "/images/hero/aim-assist-close.webp",
-    "blogSrc": "/images/blog/aim-assist-close.webp",
-    "alt": "ROB RUN close-range aim assist locking a target with ESP skeleton outlines",
-    "caption": "Close aim",
-    "captionDesc": "Soft aim FOV on a nearby rival"
+    id: "df-night-combat",
+    src: "/images/hero/df-night-combat.webp",
+    blogSrc: "/images/blog/df-night-combat.webp",
+    alt: "Delta Force cheats ESP indoors with green and red skeleton wallhacks, distance labels and a red aimbot FOV circle in a warehouse",
+    caption: "Indoor ESP visuals",
+    captionDesc: "Skeleton wallhack and aimbot FOV indoors",
   },
   {
-    "id": "esp-rooftop",
-    "src": "/images/hero/esp-rooftop.webp",
-    "blogSrc": "/images/blog/esp-rooftop.webp",
-    "alt": "ROB RUN rooftop view with ESP highlighting players and loot across the block",
-    "caption": "Rooftop ESP",
-    "captionDesc": "High-angle player and loot tags"
+    id: "df-loot-esp",
+    src: "/images/hero/df-loot-esp.webp",
+    blogSrc: "/images/blog/df-loot-esp.webp",
+    alt: "Delta Force cheats player ESP on a desert ridge with blue and purple skeleton overlays, health bars and distance markers",
+    caption: "Desert player ESP",
+    captionDesc: "Long-range skeleton ESP across open ground",
   },
   {
-    "id": "heist-interior",
-    "src": "/images/hero/heist-interior.webp",
-    "blogSrc": "/images/blog/heist-interior.webp",
-    "alt": "ROB RUN heist interior with wallhack boxes on robbers and cash objective markers",
-    "caption": "Heist interior",
-    "captionDesc": "Indoor wallhack during a store job"
+    id: "df-menu-hud",
+    src: "/images/hero/df-menu-hud.webp",
+    blogSrc: "/images/blog/df-menu-hud.webp",
+    alt: "Delta Force cheats wallhack with a blue skeleton ESP outline behind a metal wall and a red aimbot FOV circle near a desert building",
+    caption: "Through-wall skeleton ESP",
+    captionDesc: "Wallhack skeleton and FOV marker outdoors",
   },
-  {
-    "id": "vehicle-chase",
-    "src": "/images/hero/vehicle-chase.webp",
-    "blogSrc": "/images/blog/vehicle-chase.webp",
-    "alt": "ROB RUN vehicle chase with ESP on police cars and drivers along a city road",
-    "caption": "Vehicle chase",
-    "captionDesc": "Car and driver ESP in a pursuit"
-  },
-  {
-    "id": "alley-fight",
-    "src": "/images/hero/alley-fight.webp",
-    "blogSrc": "/images/blog/alley-fight.webp",
-    "alt": "ROB RUN alley fight with ESP boxes and soft aim markers between buildings",
-    "caption": "Alley fight",
-    "captionDesc": "Tight-space ESP and aim assist"
-  },
-  {
-    "id": "plaza-firefight",
-    "src": "/images/hero/plaza-firefight.webp",
-    "blogSrc": "/images/blog/plaza-firefight.webp",
-    "alt": "ROB RUN plaza firefight with multiple ESP boxes and distance readouts on rivals",
-    "caption": "Plaza fight",
-    "captionDesc": "Multi-target ESP in open plaza"
-  },
-  {
-    "id": "map-overlay-combat",
-    "src": "/images/hero/map-overlay-combat.webp",
-    "blogSrc": "/images/blog/map-overlay-combat.webp",
-    "alt": "ROB RUN combat scene with custom map overlay and ESP player tags during a shootout",
-    "caption": "Map overlay combat",
-    "captionDesc": "Map overlay plus ESP mid-fight"
-  },
-  {
-    "id": "long-range-esp",
-    "src": "/images/hero/long-range-esp.webp",
-    "blogSrc": "/images/blog/long-range-esp.webp",
-    "alt": "ROB RUN long-range ESP tracking distant players across an open street",
-    "caption": "Long-range ESP",
-    "captionDesc": "Distance tags across the block"
-  },
-  {
-    "id": "robrun-overlay-2",
-    "src": "/images/hero/robrun-overlay-2.webp",
-    "blogSrc": "/images/blog/robrun-overlay-2.webp",
-    "alt": "ROB RUN ESP overlay highlighting players and items in a sunny Open World street",
-    "caption": "Open World ESP",
-    "captionDesc": "Player and item overlays outdoors"
-  },
-  {
-    "id": "robrun-overlay-1",
-    "src": "/images/hero/robrun-overlay-1.webp",
-    "blogSrc": "/images/blog/robrun-overlay-1.webp",
-    "alt": "ROB RUN gameplay screenshot with ESP boxes and soft aim circle on a target",
-    "caption": "Soft aim live",
-    "captionDesc": "Aim assist circle with ESP"
-  },
-  {
-    "id": "rob3-combat",
-    "src": "/images/hero/rob3-combat.webp",
-    "blogSrc": "/images/blog/rob3-combat.webp",
-    "alt": "ROB RUN combat screenshot showing ESP skeletons and weapon tags on nearby players",
-    "caption": "Skeleton ESP",
-    "captionDesc": "Bone overlays in a gunfight"
-  },
-  {
-    "id": "rob2-loot",
-    "src": "/images/hero/rob2-loot.webp",
-    "blogSrc": "/images/blog/rob2-loot.webp",
-    "alt": "ROB RUN loot and player ESP labels visible through walls in a city block",
-    "caption": "Loot + players",
-    "captionDesc": "Through-wall loot and player tags"
-  },
-  {
-    "id": "rob1-menu",
-    "src": "/images/hero/rob1-menu.webp",
-    "blogSrc": "/images/blog/rob1-menu.webp",
-    "alt": "ROB RUN hack overlay active with ESP boxes framing players during daytime Free Roam",
-    "caption": "Free Roam ESP",
-    "captionDesc": "Daytime Free Roam awareness suite"
-  },
-  {
-    "id": "neryz-fight-a",
-    "src": "/images/hero/neryz-fight-a.webp",
-    "blogSrc": "/images/blog/neryz-fight-a.webp",
-    "alt": "ROB RUN intense PvP fight with ESP and aim assist tracking multiple opponents",
-    "caption": "PvP pressure",
-    "captionDesc": "Multi-opponent ESP mid-fight"
-  },
-  {
-    "id": "neryz-fight-b",
-    "src": "/images/hero/neryz-fight-b.webp",
-    "blogSrc": "/images/blog/neryz-fight-b.webp",
-    "alt": "ROB RUN mid-range gunfight with ESP health tags and soft aim assisting tracking",
-    "caption": "Mid-range aim",
-    "captionDesc": "Health tags with soft aim tracking"
-  },
-  {
-    "id": "neryz-fight-c",
-    "src": "/images/hero/neryz-fight-c.webp",
-    "blogSrc": "/images/blog/neryz-fight-c.webp",
-    "alt": "ROB RUN outdoor shootout with ESP boxes on rivals near vehicles and storefronts",
-    "caption": "Street shootout",
-    "captionDesc": "ESP around cars and storefronts"
-  },
-  {
-    "id": "menu-panel",
-    "src": "/images/hero/menu-panel.webp",
-    "blogSrc": "/images/blog/menu-panel.webp",
-    "alt": "ROB RUN hack menu panel with ESP and aim modules toggled beside live gameplay",
-    "caption": "Hack menu",
-    "captionDesc": "Module toggles over live ROB RUN"
-  }
 ] as const;
 
 export type MediaAsset = (typeof mediaLibrary)[number];
 
-export function mediaById(id: string): MediaAsset {
-  const hit = mediaLibrary.find((m) => m.id === id);
-  if (!hit) throw new Error(`Unknown media id: ${id}`);
-  return hit;
-}
+const byId = Object.fromEntries(mediaLibrary.map((a) => [a.id, a])) as Record<
+  string,
+  MediaAsset
+>;
 
-/** Rotate blog/product cover images across the approved set. */
-export function mediaForIndex(index: number): MediaAsset {
-  return mediaLibrary[Math.abs(index) % mediaLibrary.length];
+export function mediaById(id: string): MediaAsset {
+  const asset = byId[id];
+  if (!asset) throw new Error(`Unknown media id: ${id}`);
+  return asset;
 }

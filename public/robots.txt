@@ -32,6 +32,6 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://buyrobruncheats.net/sitemap-index.xml
+Sitemap: https://deltaforce-cheats.net/sitemap-index.xml
 
-# RSS: https://buyrobruncheats.net/rss.xml
+# RSS: https://deltaforce-cheats.net/rss.xml

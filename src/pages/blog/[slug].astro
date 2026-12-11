@@ -23,7 +23,6 @@ import { Button } from '@/components/starwind/button';
 import { Prose } from '@/components/starwind/prose';
 import BlogPostCta from '../../components/BlogPostCta.astro';
 import { blogPostPath, normalizeInternalPath, ROUTES } from '../../utils/path';
-import { STATUS_VERIFIED_ISO } from '../../config/status';
 
 export function getStaticPaths() {
   return getAllBlogSlugs().map((slug) => ({ params: { slug } }));
@@ -52,14 +51,14 @@ function linkify(text: string): string {
       return `<a href="${normalized}">${label}</a>`;
     })
     .replace(
-      /(https:\/\/(?:(?:www\.)?(?:robrun-hacks\.org|robrun-hacks\.net|robrun-cheats\.com|robruncheat\.net|buyrobruncheats\.org|buyrobruncheats\.net))[^\s.,;)]*)/g,
+      /(https:\/\/(?:(?:www\.)?(?:deltaforce-hacks\.org|deltaforce-hacks\.net|deltaforce-cheatss\.com|deltaforcecheat\.net|buydeltaforcecheats\.org|buydeltaforcecheats\.net))[^\s.,;)]*)/g,
       (_match, url: string) => {
         const path = url.replace(
-          /^https:\/\/(?:www\.)?(?:robrun-hacks\.org|robrun-hacks\.net|robrun-cheats\.com|robruncheat\.net|buyrobruncheats\.org|buyrobruncheats\.net)/,
+          /^https:\/\/(?:www\.)?(?:deltaforce-hacks\.org|deltaforce-hacks\.net|deltaforce-cheatss\.com|deltaforcecheat\.net|buydeltaforcecheats\.org|buydeltaforcecheats\.net)/,
           '',
         );
         const normalized = normalizeInternalPath(path);
-        const href = normalized.startsWith('http') ? normalized : `https://buyrobruncheats.net${normalized}`;
+        const href = normalized.startsWith('http') ? normalized : `https://deltaforce-cheats.net${normalized}`;
         return `<a href="${href}">${url}</a>`;
       },
     );
@@ -72,8 +71,7 @@ function slugify(text: string): string {
     .replace(/^-|-$/g, '');
 }
 const published = parseBlogDate(post.date);
-const modified =
-  Date.parse(STATUS_VERIFIED_ISO) > Date.parse(published) ? STATUS_VERIFIED_ISO : published;
+const modified = published;
 const postFaqs: SiteFaqItem[] | undefined = post.faqs?.map((item, i) => ({
   id: `post-faq-${post.slug}-${i}`,
   topic: 'blog' as const,
@@ -92,7 +90,7 @@ const jsonLd = [
     image: post.image,
     datePublished: published,
     dateModified: modified,
-    authorName: post.author ?? 'Rob Run Cheats Editorial',
+    authorName: post.author ?? 'Delta Force Cheats Editorial',
   }),
   breadcrumbSchema(breadcrumbs),
 ];
@@ -125,7 +123,7 @@ const jsonLd = [
           <figure class="blog-article__hero">
             <ResponsiveImage
               src={post.image}
-              alt={post.imageAlt ?? `${post.title} — Rob Run Cheats ESP and soft aim gameplay screenshot`}
+              alt={post.imageAlt ?? `${post.title} , Delta Force Cheats ESP and soft aim gameplay screenshot`}
               width={960}
               height={540}
               loading="eager"
@@ -134,7 +132,7 @@ const jsonLd = [
               class="w-full object-cover"
             />
             <figcaption class="sr-only">
-              {post.imageAlt ?? `Rob Run cheats gameplay screenshot for ${post.title}. Shop Lite, Pro or Elite at buyrobruncheats.net.`}
+              {post.imageAlt ?? `Delta Force cheats gameplay screenshot for ${post.title}. Shop Lite, Pro or Elite at deltaforce-cheats.net.`}
             </figcaption>
           </figure>
 
@@ -143,8 +141,7 @@ const jsonLd = [
             <p class="blog-article__lead">{post.desc}</p>
             <p class="blog-article__byline">
               <Icon name="users" size={14} />
-              {post.author ?? 'Rob Run Cheats Editorial'}
-              <span class="text-muted-foreground"> · Last verified {STATUS_VERIFIED_ISO}</span>
+              {post.author ?? 'Delta Force Cheats Editorial'}
             </p>
           </header>
 
@@ -225,7 +222,7 @@ const jsonLd = [
           </Prose>
 
           <nav class="blog-article__actions" aria-label="Continue reading">
-            <Button as="a" href={checkoutPath('robrun')} variant="primary" aria-label={t.ui.checkoutAria}>
+            <Button as="a" href={checkoutPath('deltaforce')} variant="primary" aria-label={t.ui.checkoutAria}>
               Finish article checkout
               <Icon name="arrowRight" size={17} />
             </Button>

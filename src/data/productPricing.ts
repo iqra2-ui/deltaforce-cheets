@@ -7,7 +7,7 @@ export interface ProductPlan {
   priceNote: string;
 }
 
-/** Single checkout CTA — durations live on the checkout partner. */
+/** Single checkout CTA , durations live on the checkout partner. */
 const accessPlan: ProductPlan = {
   id: 'access',
   label: 'Get access',
@@ -17,9 +17,9 @@ const accessPlan: ProductPlan = {
 /**
  * Optional starting USD prices for Product JSON-LD Offers.
  * Set only when the value matches live checkout; leave undefined to skip Offer
- * (FAQ rich results still apply — invalid priceless Offers do not).
+ * (FAQ rich results still apply , invalid priceless Offers do not).
  */
-/** Starting USD from live monthly plans (verified 2026-11-11). */
+/** Starting USD from live monthly plans. */
 const fromPriceUsdBySlug: Record<string, number | undefined> = {
   lite: 35,
   pro: 35,

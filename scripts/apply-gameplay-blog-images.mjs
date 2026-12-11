@@ -12,43 +12,43 @@ const enPath = path.join(root, 'src/i18n/en.ts');
 
 const imgs = {
   espRadar: {
-    src: '/images/blog/robrun-radar-esp.webp',
-    alt: 'ROB RUN player ESP with purple outlines, green target box, opponent name tags and distance labels on the map',
+    src: '/images/blog/deltaforce-radar-esp.webp',
+    alt: 'Delta Force player ESP with purple outlines, green target box, opponent name tags and distance labels on the map',
     caption: 'Player ESP with outlines and distance tags',
   },
   vehicleEsp: {
-    src: '/images/blog/robrun-esp-boxes.webp',
-    alt: 'ROB RUN opponent ESP showing green and red player boxes, names and distance labels on the map',
+    src: '/images/blog/deltaforce-esp-boxes.webp',
+    alt: 'Delta Force opponent ESP showing green and red player boxes, names and distance labels on the map',
     caption: 'Opponent ESP boxes with name and range labels',
   },
   combatOverlay: {
-    src: '/images/blog/robrun-aimbot-combat.webp',
-    alt: 'Rob Run cheat overlay highlighting opponents with ESP boxes and distance tags during a live match',
+    src: '/images/blog/deltaforce-aimbot-combat.webp',
+    alt: 'Delta Force cheat overlay highlighting opponents with ESP boxes and distance tags during a live match',
     caption: 'Player ESP overlay in a live match',
   },
   aimbotFov: {
-    src: '/images/blog/robrun-aimbot-stairs.webp',
-    alt: 'ROB RUN soft-aim FOV circle with green ESP boxes around opponents plus distance labels on the map',
+    src: '/images/blog/deltaforce-aimbot-stairs.webp',
+    alt: 'Delta Force soft-aim FOV circle with green ESP boxes around opponents plus distance labels on the map',
     caption: 'Opponent ESP boxes with soft-aim FOV',
   },
   airEsp: {
-    src: '/images/blog/robrun-chams-esp.webp',
-    alt: 'ROB RUN aim assist with orange prediction lines, timing tags and ESP labels for distant opponents',
+    src: '/images/blog/deltaforce-chams-esp.webp',
+    alt: 'Delta Force aim assist with orange prediction lines, timing tags and ESP labels for distant opponents',
     caption: 'Aim assist prediction and long-range ESP',
   },
   groundEsp: {
-    src: '/images/blog/robrun-radar-esp.webp',
-    alt: 'ROB RUN match cheat gameplay with player ESP overlays marking opponents and distances across the map',
+    src: '/images/blog/deltaforce-radar-esp.webp',
+    alt: 'Delta Force match cheat gameplay with player ESP overlays marking opponents and distances across the map',
     caption: 'Player ESP across the map',
   },
   mapRadar: {
-    src: '/images/blog/robrun-esp-boxes.webp',
-    alt: 'ROB RUN camera view with bright green ESP silhouette and bounding box on an opponent through traffic',
+    src: '/images/blog/deltaforce-esp-boxes.webp',
+    alt: 'Delta Force camera view with bright green ESP silhouette and bounding box on an opponent through traffic',
     caption: 'Through-cover player ESP at range',
   },
   hackResults: {
-    src: '/images/blog/robrun-chams-esp.webp',
-    alt: 'ROB RUN pitch view with red ESP name tags, player models, distances and a circular radar assist overlay',
+    src: '/images/blog/deltaforce-chams-esp.webp',
+    alt: 'Delta Force pitch view with red ESP name tags, player models, distances and a circular radar assist overlay',
     caption: 'Player ESP name tags and radar assist',
   },
 };
@@ -87,7 +87,7 @@ const inlineBySlug = {
 
 let posts = fs.readFileSync(postsPath, 'utf8');
 
-// Ensure import for types still works — inject imageAlt + new image paths after each slug field block
+// Ensure import for types still works , inject imageAlt + new image paths after each slug field block
 for (const [slug, key] of Object.entries(coverBySlug)) {
   const img = imgs[key];
   const slugRe = new RegExp(
@@ -136,7 +136,7 @@ for (const [slug, keys] of Object.entries(inlineBySlug)) {
   // Find end of first { type: 'p' ... }, block
   const afterBody = posts.slice(bodyIdx);
   if (afterBody.includes(`type: 'image'`)) {
-    // Avoid duplicate inject if re-run — remove previous image blocks at start? skip if already present soon after body
+    // Avoid duplicate inject if re-run , remove previous image blocks at start? skip if already present soon after body
     const early = afterBody.slice(0, 1200);
     if (early.includes("type: 'image'")) {
       console.log('skip inline (already has images)', slug);

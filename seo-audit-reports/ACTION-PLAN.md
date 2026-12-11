@@ -1,20 +1,20 @@
-# SEO ACTION PLAN — buyrobruncheats.net
+# SEO ACTION PLAN , deltaforce-cheats.net
 
-**Canonical host:** `https://buyrobruncheats.net`  
-**Brand:** Rob Run Cheats
+**Canonical host:** `https://deltaforce-cheats.net`  
+**Brand:** Delta Force Cheats
 
 ## Done
 
-- Domain remapped to `buyrobruncheats.net` (canonicals, robots, sitemaps, schema, email, Worker)
+- Domain remapped to `deltaforce-cheats.net` (canonicals, robots, sitemaps, schema, email, Worker)
 - Homepage / product H1s use hacks branding
 - FAQPage JSON-LD removed from commercial blog posts
-- Catalog includes Elite, HWID Spoofer, UGC, Skin Changer, Cloud DMA + roulette guides
+- Catalog includes Elite, HWID Spoofer, UGC, Skin unlock, External loader + radar guides
 
 ## Still blocked on DNS / deploy
 
 | # | Action | Why |
 |---|--------|-----|
-| 1 | Point `buyrobruncheats.net` DNS + HTTPS | Live indexing / CWV |
+| 1 | Point `deltaforce-cheats.net` DNS + HTTPS | Live indexing / CWV |
 | 2 | Run PageSpeed after DNS | Confirm LCP/INP/CLS |
 | 3 | Set `INDEXNOW_KEY`, publish key file, submit sitemap in GSC | Indexing velocity |
 

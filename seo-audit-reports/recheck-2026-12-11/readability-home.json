@@ -1,0 +1,20 @@
+{
+  "word_count": 983,
+  "sentence_count": 50,
+  "paragraph_count": 97,
+  "syllable_count": 1481,
+  "avg_sentence_length": 19.7,
+  "avg_paragraph_length": 0.5,
+  "avg_syllables_per_word": 1.51,
+  "flesch_reading_ease": 59.4,
+  "flesch_kincaid_grade": 9.9,
+  "reading_level": "Difficult (9th-12th grade)",
+  "estimated_reading_time_min": 4.9,
+  "complex_words": 98,
+  "complex_word_pct": 10.0,
+  "issues": [
+    "\u2139\ufe0f Content readability is moderate (Flesch: 59.4) \u2014 suitable for educated audience"
+  ],
+  "recommendations": [],
+  "sentence_rewrites": []
+}

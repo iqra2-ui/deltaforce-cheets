@@ -23,11 +23,11 @@ export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Rob Run Cheats',
+    name: 'Delta Force Cheats',
     url: `${SITE_ORIGIN}/`,
     inLanguage: 'en-US',
     description:
-      'Shop Rob Run Cheats for Windows—player ESP, opponent map, soft aim, aim assist and stream-proof overlays. Always check the live status banner after ROB RUN patches at buyrobruncheats.net.',
+      'Buy Delta Force cheats for Steam PC. Player ESP, soft aim, loot filters and map overlay for Warfare and Operations. Check status after every patch.',
   };
 }
 
@@ -37,7 +37,7 @@ export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Rob Run Cheats',
+    name: 'Delta Force Cheats',
     url: `${SITE_ORIGIN}/`,
     logo: `${SITE_ORIGIN}/logo.svg`,
     email: SUPPORT_EMAIL,
@@ -65,7 +65,7 @@ export function collectionPageSchema(input: { name: string; description: string;
     inLanguage: 'en-US',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Rob Run Cheats',
+      name: 'Delta Force Cheats',
       url: `${SITE_ORIGIN}/`,
     },
   };
@@ -81,7 +81,7 @@ export function webPageSchema(input: { name: string; description: string; url: s
     inLanguage: 'en-US',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Rob Run Cheats',
+      name: 'Delta Force Cheats',
       url: `${SITE_ORIGIN}/`,
     },
   };
@@ -115,24 +115,24 @@ export function discussionForumPostingSchema(input: {
     url: canonicalUrl(input.url),
     author: {
       '@type': 'Organization',
-      name: 'Rob Run Cheats',
+      name: 'Delta Force Cheats',
     },
     isPartOf: {
       '@type': 'CollectionPage',
-      name: 'Rob Run Cheats Community Forum',
+      name: 'Delta Force Cheats Community Forum',
       url: canonicalUrl('/forum/'),
     },
   };
 }
 
-/** Offer landing URL — prefer on-domain product paths for Product rich results. */
+/** Offer landing URL , prefer on-domain product paths for Product rich results. */
 function offerUrl(path: string): string {
-  if (path.startsWith('https://buyrobruncheats.net/') || path.startsWith('/')) {
+  if (path.startsWith('https://deltaforce-cheats.net/') || path.startsWith('/')) {
     return path.startsWith('http') ? path : canonicalUrl(path);
   }
   // Never emit off-domain checkout hosts inside Product.offers.url
   if (path.startsWith('http://') || path.startsWith('https://')) {
-    return canonicalUrl('/products/robrun-cheat/');
+    return canonicalUrl('/products/deltaforce-cheats/');
   }
   return canonicalUrl(path);
 }
@@ -144,10 +144,10 @@ export function productSchema(input: {
   offerUrl: string;
   image?: string;
   sku?: string;
-  /** USD starting price — required for Product rich results; omit Offer when unknown. */
+  /** USD starting price , required for Product rich results; omit Offer when unknown. */
   priceUsd?: number;
   priceCurrency?: string;
-  /** On-site buyer aggregate — only when reviewCount > 0 and ratings match visible /reviews/ content. */
+  /** On-site buyer aggregate , only when reviewCount > 0 and ratings match visible /reviews/ content. */
   aggregateRating?: {
     ratingValue: number;
     reviewCount: number;
@@ -171,10 +171,10 @@ export function productSchema(input: {
     sku: input.sku ?? input.url.replace(/\//g, '-'),
     brand: {
       '@type': 'Brand',
-      name: 'Rob Run Cheats',
+      name: 'Delta Force Cheats',
     },
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
-    // Only emit Offer when we have a real price — priceless Offers fail Product rich-result eligibility.
+    // Only emit Offer when we have a real price , priceless Offers fail Product rich-result eligibility.
     ...(hasPrice
       ? {
           offers: {
@@ -185,7 +185,7 @@ export function productSchema(input: {
             availability: 'https://schema.org/InStock',
             seller: {
               '@type': 'Organization',
-              name: 'Rob Run Cheats',
+              name: 'Delta Force Cheats',
             },
           },
         }
@@ -230,7 +230,7 @@ export function articleSchema(input: {
   dateModified?: string;
   authorName?: string;
 }) {
-  const authorName = input.authorName?.trim() || 'Rob Run Cheats Editorial';
+  const authorName = input.authorName?.trim() || 'Delta Force Cheats Editorial';
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -247,13 +247,13 @@ export function articleSchema(input: {
       url: canonicalUrl('/about/'),
       worksFor: {
         '@type': 'Organization',
-        name: 'Rob Run Cheats',
+        name: 'Delta Force Cheats',
         url: `${SITE_ORIGIN}/`,
       },
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Rob Run Cheats',
+      name: 'Delta Force Cheats',
       url: `${SITE_ORIGIN}/`,
       logo: {
         '@type': 'ImageObject',
@@ -273,7 +273,7 @@ export function parseBlogDate(date: string): string {
   return new Date(parsed).toISOString().slice(0, 10);
 }
 
-/** On-site buyer reviews for a catalog product — only emit when reviews are real page content. */
+/** On-site buyer reviews for a catalog product , only emit when reviews are real page content. */
 export function productReviewsSchema(input: {
   name: string;
   description: string;
@@ -296,7 +296,7 @@ export function productReviewsSchema(input: {
     url: canonicalUrl(input.url),
     brand: {
       '@type': 'Brand',
-      name: 'Rob Run Cheats',
+      name: 'Delta Force Cheats',
     },
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
     aggregateRating: {

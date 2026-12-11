@@ -1,5 +1,5 @@
 /**
- * Buyer community threads — original Q&A only.
+ * Buyer community threads , original Q&A only.
  * Do not paraphrase blog posts here (duplicate-content risk).
  * Forum routes stay noindex; content still must be unique for UX and brand trust.
  */
@@ -41,7 +41,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'portal-key-delay',
     category: 'Checkout & Delivery',
     categoryTone: 'purple',
-    title: 'Paid 20 min ago — portal key still not in email?',
+    title: 'Paid 20 min ago , portal key still not in email?',
     excerpt:
       'Order confirmation showed up, but the portal invite is missing. What do buyers usually check before opening a ticket?',
     author: 'jayy7',
@@ -59,13 +59,13 @@ export const forumPosts: ForumPost[] = [
         author: 'miraa',
         age: '2 hours ago',
         score: 19,
-        body: 'Same thing happened to me last week. Key landed ~35 minutes later. Check promotions/spam folders and search for “portal” — the subject line is easy to miss.',
+        body: 'Same thing happened to me last week. Key landed ~35 minutes later. Check promotions/spam folders and search for “portal” , the subject line is easy to miss.',
       },
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '2 hours ago',
         score: 27,
-        body: 'If the receipt is there, wait up to an hour on patch nights. After that open Support with the order ID only — never paste full card details in Discord.',
+        body: 'If the receipt is there, wait up to an hour on patch nights. After that open Support with the order ID only , never paste full card details in Discord.',
         replies: [
           {
             author: 'jayy7',
@@ -87,7 +87,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'windows-defender-quarantine',
     category: 'Loader & Setup',
     categoryTone: 'blue',
-    title: 'Defender quarantined the portal zip — safe to restore?',
+    title: 'Defender quarantined the portal zip , safe to restore?',
     excerpt:
       'Windows flagged the download as suspicious. Looking for what other buyers did without disabling Defender forever.',
     author: 'qlane',
@@ -97,7 +97,7 @@ export const forumPosts: ForumPost[] = [
     upvotes: 36,
     flair: 'Windows',
     body: [
-      'Fresh Windows 11 install. Portal download gets yanked into quarantine the second I extract it. Not asking anyone to turn off AV forever — just what worked for you.',
+      'Fresh Windows 11 install. Portal download gets yanked into quarantine the second I extract it. Not asking anyone to turn off AV forever , just what worked for you.',
       'I’m on a dedicated gaming PC, not my work machine.',
     ],
     comments: [
@@ -105,7 +105,7 @@ export const forumPosts: ForumPost[] = [
         author: 'BoxPC',
         age: '4 hours ago',
         score: 22,
-        body: 'I restore that one file from quarantine, then add the portal folder as an exclusion — not the whole drive. Re-download if the hash looks truncated.',
+        body: 'I restore that one file from quarantine, then add the portal folder as an exclusion , not the whole drive. Re-download if the hash looks truncated.',
       },
       {
         author: 'SamR',
@@ -125,7 +125,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'status-updating-wait',
     category: 'Patch Day',
     categoryTone: 'orange',
-    title: 'Banner says Updating — do I keep launching or sit out?',
+    title: 'Banner says Updating , do I keep launching or sit out?',
     excerpt:
       'Steam pushed a client update an hour ago. Status flipped to Updating. What do regulars do during that window?',
     author: 'foxx_',
@@ -146,10 +146,10 @@ export const forumPosts: ForumPost[] = [
         body: 'Sit out. Relaunching mid-update just burns time and sometimes corrupts the local cache. Wait until the banner is Online again, then update from the portal.',
       },
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '5 hours ago',
         score: 24,
-        body: 'Close the loader, leave Discord #status open, and don’t queue Open World until Online returns. Updating is not “maybe it still works.”',
+        body: 'Close the loader, leave Discord #status open, and don’t queue Warfare until Online returns. Updating is not “maybe it still works.”',
       },
       {
         author: 'foxx_',
@@ -165,7 +165,7 @@ export const forumPosts: ForumPost[] = [
     categoryTone: 'purple',
     title: 'Can one license cover my desktop and a laptop?',
     excerpt:
-      'Traveling next month — wondering if portal seats are single-machine or if anyone got a second seat without buying twice.',
+      'Traveling next month , wondering if portal seats are single-machine or if anyone got a second seat without buying twice.',
     author: 'coastie22',
     age: '8 hours ago',
     publishedAt: '2026-11-26T12:20:00.000Z',
@@ -177,10 +177,10 @@ export const forumPosts: ForumPost[] = [
     ],
     comments: [
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '7 hours ago',
         score: 21,
-        body: 'Treat it as one active machine unless Support says otherwise for your product. Swapping PCs usually means a reset request — don’t hot-swap every day.',
+        body: 'Treat it as one active machine unless Support says otherwise for your product. Swapping PCs usually means a reset request , don’t hot-swap every day.',
       },
       {
         author: 'miraa',
@@ -200,7 +200,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'obs-game-capture-bleed',
     category: 'Loader & Setup',
     categoryTone: 'blue',
-    title: 'ESP shows up on Twitch VOD with Game Capture — any OBS tips?',
+    title: 'ESP shows up on Twitch VOD with Game Capture , any OBS tips?',
     excerpt:
       'Preview looked clean, VOD still showed boxes. Looking for capture settings that worked for other streamers here.',
     author: 'eliclips',
@@ -210,7 +210,7 @@ export const forumPosts: ForumPost[] = [
     upvotes: 47,
     flair: 'Streaming',
     body: [
-      'Using OBS 30, Game Capture on ROB RUN, dual monitor. Live preview looked fine but last night’s VOD clearly had ESP boxes.',
+      'Using OBS 30, Game Capture on Delta Force, dual monitor. Live preview looked fine but last night’s VOD clearly had ESP boxes.',
       'Anyone fixed bleed without switching to a second PC?',
     ],
     comments: [
@@ -218,7 +218,7 @@ export const forumPosts: ForumPost[] = [
         author: 'streamguy',
         age: '8 hours ago',
         score: 18,
-        body: 'Record a 30-second local file with the exact scene you go live with — don’t trust the preview. If the file shows overlays, change capture method before you stream again.',
+        body: 'Record a 30-second local file with the exact scene you go live with , don’t trust the preview. If the file shows overlays, change capture method before you stream again.',
       },
       {
         author: 'BoxPC',
@@ -236,7 +236,7 @@ export const forumPosts: ForumPost[] = [
             author: 'streamguy',
             age: '5 hours ago',
             score: 4,
-            body: 'Good call. Re-test after every loader update — capture behavior shifts more than people expect.',
+            body: 'Good call. Re-test after every loader update , capture behavior shifts more than people expect.',
           },
         ],
       },
@@ -246,7 +246,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'hwid-after-mobo-swap',
     category: 'Account & Spoofer',
     categoryTone: 'green',
-    title: 'New motherboard — do I need HWID before first launch?',
+    title: 'New motherboard , do I need HWID before first launch?',
     excerpt:
       'Hardware upgrade finished. Old install wiped. Unsure whether to open the spoofer first or just log into Steam.',
     author: 'garagepc',
@@ -264,7 +264,7 @@ export const forumPosts: ForumPost[] = [
         author: 'SamR',
         age: '10 hours ago',
         score: 20,
-        body: 'Portal first, spoofer guide second, game last. Don’t launch ROB RUN “just to see” before the reset flow your product docs describe.',
+        body: 'Portal first, spoofer guide second, game last. Don’t launch Delta Force “just to see” before the reset flow your product docs describe.',
       },
       {
         author: 'OldPatch',
@@ -284,7 +284,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'refund-window-question',
     category: 'Checkout & Delivery',
     categoryTone: 'purple',
-    title: 'Opened portal once — still inside refund window?',
+    title: 'Opened portal once , still inside refund window?',
     excerpt:
       'Key activated, never launched the game. Reading Terms before I ask Support. Curious what others were told.',
     author: 'toddm',
@@ -294,12 +294,12 @@ export const forumPosts: ForumPost[] = [
     upvotes: 22,
     flair: 'Billing',
     body: [
-      'Activated the portal to read the setup PDF, decided the timing is bad with exams. Haven’t launched ROB RUN.',
+      'Activated the portal to read the setup PDF, decided the timing is bad with exams. Haven’t launched Delta Force.',
       'Anyone get a refund after portal login but zero game launches?',
     ],
     comments: [
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '13 hours ago',
         score: 16,
         body: 'Refunds follow the Terms page, not Discord lore. Open Support with order ID and say whether the loader was launched. Don’t assume activation alone blocks or guarantees a refund.',
@@ -353,7 +353,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'ugc-docs-checklist',
     category: 'Account & Spoofer',
     categoryTone: 'green',
-    title: 'UGC appeal — what screenshots actually helped?',
+    title: 'UGC appeal , what screenshots actually helped?',
     excerpt:
       'Steam restriction after a false report wave. Collecting docs before buying UGC help. Want a practical checklist.',
     author: 'nateee',
@@ -363,11 +363,11 @@ export const forumPosts: ForumPost[] = [
     upvotes: 27,
     flair: 'UGC',
     body: [
-      'Not looking for magic unbans — just what evidence people attached that Support said was useful: purchase history, VAC? timestamps, etc.',
+      'Not looking for magic unbans , just what evidence people attached that Support said was useful: purchase history, VAC? timestamps, etc.',
     ],
     comments: [
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '23 hours ago',
         score: 18,
         body: 'Order ID, Steam restriction email (full header if you have it), approximate date of the flag, and whether you already opened a Steam ticket. Blurry phone pics of the whole desktop help nobody.',
@@ -390,9 +390,9 @@ export const forumPosts: ForumPost[] = [
     slug: 'free-roam-only-test',
     category: 'Patch Day',
     categoryTone: 'orange',
-    title: 'After Online returns, do you smoke-test Free Roam first?',
+    title: 'After Online returns, do you smoke-test Operations first?',
     excerpt:
-      'Curious about a short checklist people run before jumping straight into Heists on patch day.',
+      'Curious about a short checklist people run before jumping straight into Operations on patch day.',
     author: 'kaii',
     age: '1 day ago',
     publishedAt: '2026-11-25T15:00:00.000Z',
@@ -407,7 +407,7 @@ export const forumPosts: ForumPost[] = [
         author: 'OldPatch',
         age: '23 hours ago',
         score: 17,
-        body: 'Free Roam only: overlay visible, hotkeys respond, no crash on first inventory open, then quit. If that passes I queue. If not, I stop and re-read #status.',
+        body: 'Operations only: overlay visible, hotkeys respond, no crash on first inventory open, then quit. If that passes I queue. If not, I stop and re-read #status.',
       },
       {
         author: 'foxx_',
@@ -441,7 +441,7 @@ export const forumPosts: ForumPost[] = [
     ],
     comments: [
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '2 days ago',
         score: 25,
         body: 'Subject + order ID + Windows version + what you already tried + one screenshot of the exact error. That’s it. No life story, no password, no remote-desktop offers.',
@@ -458,9 +458,9 @@ export const forumPosts: ForumPost[] = [
     slug: 'skin-changer-local-only',
     category: 'Loader & Setup',
     categoryTone: 'blue',
-    title: 'Skin Changer — friends still see default skins, right?',
+    title: 'Skin unlock , friends still see default skins, right?',
     excerpt:
-      'Bought Skin Changer for loadout fun. Confirming it’s local preview only before I look silly in a party.',
+      'Bought Skin unlock for loadout fun. Confirming it’s local preview only before I look silly in a party.',
     author: 'latejoin',
     age: '2 days ago',
     publishedAt: '2026-11-24T18:45:00.000Z',
@@ -481,15 +481,15 @@ export const forumPosts: ForumPost[] = [
         author: 'latejoin',
         age: '2 days ago',
         score: 2,
-        body: 'Perfect — keeping it for my eyes only then.',
+        body: 'Perfect , keeping it for my eyes only then.',
       },
     ],
   },
   {
-    slug: 'cloud-dma-without-card',
+    slug: 'external-loader-without-card',
     category: 'Loader & Setup',
     categoryTone: 'blue',
-    title: 'Cloud DMA — anyone running without a physical DMA card?',
+    title: 'Cloud DMA , anyone running without a physical DMA card?',
     excerpt:
       'Reading the product page. Want lived experience on latency and whether a local card is still required.',
     author: 'stackz4',
@@ -499,7 +499,7 @@ export const forumPosts: ForumPost[] = [
     upvotes: 26,
     flair: 'Cloud DMA',
     body: [
-      'No hardware DMA budget. Cloud DMA page says card not required. Looking for real ping feel on Open World, not marketing lines.',
+      'No hardware DMA budget. Cloud DMA page says card not required. Looking for real ping feel on Warfare, not marketing lines.',
     ],
     comments: [
       {
@@ -509,10 +509,10 @@ export const forumPosts: ForumPost[] = [
         body: 'No card here. Feels fine on my fiber for overlays; I wouldn’t expect miracles on 80ms Wi-Fi. Follow the portal setup exactly once.',
       },
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '2 days ago',
         score: 11,
-        body: 'Cloud DMA is the memory layer for the loader stack — still depends on your network and the live status banner. If status isn’t Online, don’t buy hoping Cloud DMA bypasses patches.',
+        body: 'Cloud DMA is for the loader stack , still depends on your network and the live status banner. If status isn’t Online, don’t buy hoping it bypasses patches.',
       },
       {
         author: 'stackz4',
@@ -526,7 +526,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'shared-pc-risk',
     category: 'Account & Spoofer',
     categoryTone: 'green',
-    title: 'Roommate uses the same PC — isolation tips?',
+    title: 'Roommate uses the same PC , isolation tips?',
     excerpt:
       'Shared tower, separate Windows users. Worried about configs and Steam mixing. Looking for practical hygiene.',
     author: 'joeys',
@@ -557,17 +557,17 @@ export const forumPosts: ForumPost[] = [
     slug: 'false-positive-eac-popup',
     category: 'Patch Day',
     categoryTone: 'orange',
-    title: 'EAC “failed to initialize” with stock game — anyone else?',
+    title: 'ACE “failed to initialize” with stock game , anyone else?',
     excerpt:
-      'No loader running. Vanilla Steam launch failing EAC init after yesterday’s update. Collecting fixes that aren’t “reinstall Windows.”',
+      'No loader running. Vanilla Steam launch failing ACE init after yesterday’s update. Collecting fixes that aren’t “reinstall Windows.”',
     author: 'noskins',
     age: '3 days ago',
     publishedAt: '2026-11-23T16:05:00.000Z',
     commentsCount: 3,
     upvotes: 21,
-    flair: 'EAC',
+    flair: 'ACE',
     body: [
-      'Important: loader was closed. Pure Steam + ROB RUN. EAC init fails. Wondering if this is a known Steam-side mess today.',
+      'Important: loader was closed. Pure Steam + Delta Force. ACE init fails. Wondering if this is a known Steam-side mess today.',
     ],
     comments: [
       {
@@ -577,10 +577,10 @@ export const forumPosts: ForumPost[] = [
         body: 'Verify game files, delete the EasyAntiCheat folder inside the game dir and let Steam repair, reboot, then try again. Overlay software (Discord, NVIDIA) can also block init.',
       },
       {
-        author: 'rr_support',
+        author: 'df_support',
         age: '3 days ago',
         score: 10,
-        body: 'If pure Steam fails, it’s not a cheat-product issue — fix the game first. Don’t open the loader until a vanilla launch works.',
+        body: 'If pure Steam fails, it’s not a cheat-product issue , fix the game first. Don’t open the loader until a vanilla launch works.',
       },
       {
         author: 'noskins',
@@ -594,7 +594,7 @@ export const forumPosts: ForumPost[] = [
     slug: 'which-tier-for-loot-routes',
     category: 'Checkout & Delivery',
     categoryTone: 'purple',
-    title: 'Mostly loot routes / heists — overkill to jump straight to Elite?',
+    title: 'Mostly loot routes / Operations runs , overkill to jump straight to Elite?',
     excerpt:
       'Not a sweaty PvP main. Want awareness + loot help without paying for modules I will never touch.',
     author: 'dezloot',
@@ -604,7 +604,7 @@ export const forumPosts: ForumPost[] = [
     upvotes: 34,
     flair: 'Tiers',
     body: [
-      'I play Heists and loot loops more than street PvP. Product page is a lot. Do people in a similar playstyle stay on a lower combat suite or go Elite for farm helpers?',
+      'I play Operations and loot loops more than street PvP. Product page is a lot. Do people in a similar playstyle stay on a lower combat suite or go Elite for farm helpers?',
     ],
     comments: [
       {
@@ -617,7 +617,7 @@ export const forumPosts: ForumPost[] = [
         author: 'miraa',
         age: '2 days ago',
         score: 9,
-        body: 'Read the live module list on the Elite page the day you buy — features shift after patches. Don’t decide from a month-old YouTube video.',
+        body: 'Read the live module list on the Elite page the day you buy , features shift after patches. Don’t decide from a month-old YouTube video.',
       },
       {
         author: 'dezloot',

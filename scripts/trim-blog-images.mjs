@@ -2,7 +2,7 @@ import fs from 'node:fs';
 
 /**
  * Blog detail pages already render post.image as the hero.
- * Keep that as the single relevant image — strip all body image blocks.
+ * Keep that as the single relevant image , strip all body image blocks.
  */
 const path = new URL('../src/data/blog/posts.ts', import.meta.url);
 const src = fs.readFileSync(path, 'utf8');

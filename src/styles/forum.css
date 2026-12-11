@@ -244,7 +244,7 @@
 .forum-pagination__status { width:100%; color:var(--muted-foreground); text-align:center; font-size:.65rem; }
 .forum-community-avatar .icon-app,.forum-comment__avatar .icon-app { color:currentColor; }
 .forum-comment__avatar { color:var(--muted-foreground); }
-/* List height follows pagination — no nested scroll clipping card bottoms */
+/* List height follows pagination , no nested scroll clipping card bottoms */
 .forum-side-card__banner { background:var(--primary); }
 .forum-vote__up.is-upvoted svg { color:var(--primary); }
 .forum-vote__up:hover:not(:disabled) { color:var(--primary); background:color-mix(in oklch,var(--primary) 12%,transparent); }

@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolvePageSeo } from '../config/seo';
+import {
+  STATUS_PRODUCTS,
+  overallStatusLabel,
+  type ProductStatusLabel,
+} from '../config/status';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SeoRelatedLinks from '../components/SeoRelatedLinks.astro';
+import { Badge } from '@/components/starwind/badge';
+import { breadcrumbSchema, organizationSchema, webPageSchema } from '../utils/schema';
+import { PRODUCT_BASE } from '../config/site';
+
+const seo = resolvePageSeo('/status/');
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Live status', path: '/status/' },
+];
+const overall = overallStatusLabel();
+
+const labelVariant: Record<ProductStatusLabel, 'success' | 'warning' | 'error'> = {
+  Online: 'success',
+  Updating: 'warning',
+  Offline: 'error',
+};
+
+const labelHint: Record<ProductStatusLabel, string> = {
+  Online: 'Current build is listed for load. Follow portal setup, then launch.',
+  Updating: 'Do not load. Wait for Online before checkout or first launch.',
+  Offline: 'Do not load. Leave the previous file alone until this page shows Online.',
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    organizationSchema(),
+    webPageSchema({
+      name: 'Delta Force Cheats live status',
+      description: seo.description,
+      url: '/status/',
+    }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <div class="mx-auto max-w-3xl px-5 pt-8 pb-16 md:pt-10 md:pb-20">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-6 space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        Live status
+      </p>
+      <h1 id="status-page-title" class="text-3xl font-bold normal-case tracking-tight md:text-4xl">
+        Delta Force Cheats status
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+        Online means you can load. Updating or Offline means wait. This page is the current label after
+        the last Delta Force or Anti-Cheat Expert (ACE) check, not an old screenshot.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <Badge variant={labelVariant[overall]} size="lg" class="uppercase tracking-wider">
+          {overall}
+        </Badge>
+      </div>
+      <p class="text-sm leading-relaxed text-foreground/90">{labelHint[overall]}</p>
+    </header>
+
+    <section class="mt-10" aria-labelledby="status-products-title">
+      <h2 id="status-products-title" class="text-lg font-semibold normal-case tracking-tight">
+        Product board
+      </h2>
+      <ul class="mt-4 divide-y divide-border border-y border-border">
+        {
+          STATUS_PRODUCTS.map((product) => (
+            <li class="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <div class="min-w-0 space-y-1">
+                <a
+                  href={product.href}
+                  class="font-medium text-foreground hover:text-primary hover:underline"
+                >
+                  {product.name}
+                </a>
+                <p class="text-sm text-muted-foreground">{product.note}</p>
+              </div>
+              <Badge
+                variant={labelVariant[product.label]}
+                class="w-fit shrink-0 uppercase tracking-wider"
+              >
+                {product.label}
+              </Badge>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-10 space-y-3" aria-labelledby="status-means-title">
+      <h2 id="status-means-title" class="text-lg font-semibold normal-case tracking-tight">
+        What each label means
+      </h2>
+      <dl class="space-y-4 text-sm leading-relaxed">
+        <div>
+          <dt class="font-medium text-foreground">Online</dt>
+          <dd class="mt-1 text-muted-foreground">{labelHint.Online}</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-foreground">Updating</dt>
+          <dd class="mt-1 text-muted-foreground">{labelHint.Updating}</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-foreground">Offline</dt>
+          <dd class="mt-1 text-muted-foreground">{labelHint.Offline}</dd>
+        </div>
+      </dl>
+      <p class="text-sm leading-relaxed text-muted-foreground">
+        Online is not a ban-proof promise. Re-check this page after every Delta Force or Anti-Cheat Expert (ACE)
+        patch. See the
+        <a href="/blog/patch-day/" class="text-primary hover:underline">patch-day checklist</a>
+        and
+        <a href={PRODUCT_BASE} class="text-primary hover:underline">products hub</a>
+        when status is Online.
+      </p>
+    </section>
+
+    <SeoRelatedLinks title="Next steps after you check status" />
+  </div>
+</BaseLayout>

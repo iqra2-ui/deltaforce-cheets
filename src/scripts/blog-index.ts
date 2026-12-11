@@ -77,7 +77,7 @@ export function initBlogIndexFilters(emptyMessage: string) {
 
   document.addEventListener('starwind:value-change', onSortChange);
 
-  // Starwind select hydrates after first paint — re-apply once ready.
+  // Starwind select hydrates after first paint , re-apply once ready.
   requestAnimationFrame(apply);
   window.setTimeout(apply, 0);
 }

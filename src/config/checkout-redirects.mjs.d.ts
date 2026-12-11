@@ -1,5 +1,5 @@
 export declare const CHECKOUT_URLS: {
-  readonly robrun: string;
+  readonly deltaforce: string;
   readonly hwidSpoofer: string;
   readonly cloudDma: string;
   readonly cloud: string;
@@ -7,6 +7,6 @@ export declare const CHECKOUT_URLS: {
   readonly skinChanger: string;
 };
 
-export declare const CHECKOUT_PATH_REDIRECTS: ReadonlyMap<string, string>;
+export declare const CHECKOUT_PATH_REDIRECTS: Map<string, string>;
 
 export declare function resolveCheckoutPathRedirect(pathname: string): string | null;

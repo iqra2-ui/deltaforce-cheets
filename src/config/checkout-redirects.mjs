@@ -1,25 +1,27 @@
 /** Checkout destinations keyed by internal product id (Zadeyo affiliate go links). */
 export const CHECKOUT_URLS = {
-  /** Main ROB RUN cheat suite — all Get access cheat CTAs */
-  robrun: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Frobrun',
+  /** Main Delta Force cheat suite (Elite CTAs) — canonical Zadeyo slug */
+  deltaforce: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fdelta-force-cheats',
   /** HWID Spoofer */
   hwidSpoofer: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fhwid-spoofer',
-  /** Cloud DMA infrastructure */
+  /** Cloud DMA */
   cloudDma: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fcloud-dma',
-  /** AWS / cloud slot (paired with Cloud DMA) */
+  /** AWS / cloud slot */
   cloud: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Faws',
   /** UGC / account recovery */
   ugc: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fugc',
-  /** Skin changer / Unlock All */
-  skinChanger: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fskin-changer',
+  /** Skin unlock — canonical Zadeyo slug */
+  skinChanger: 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fskin-changer-cheats',
 };
 
 /** Checkout paths → external product URLs (Node serve, CF _redirects, Astro middleware). */
 export const CHECKOUT_PATH_REDIRECTS = new Map([
-  ['/go/robrun', CHECKOUT_URLS.robrun],
-  ['/go/robrun/', CHECKOUT_URLS.robrun],
+  ['/go/deltaforce', CHECKOUT_URLS.deltaforce],
+  ['/go/deltaforce/', CHECKOUT_URLS.deltaforce],
   ['/go/hwid-spoofer', CHECKOUT_URLS.hwidSpoofer],
   ['/go/hwid-spoofer/', CHECKOUT_URLS.hwidSpoofer],
+  ['/go/external-loader', CHECKOUT_URLS.cloudDma],
+  ['/go/external-loader/', CHECKOUT_URLS.cloudDma],
   ['/go/cloud-dma', CHECKOUT_URLS.cloudDma],
   ['/go/cloud-dma/', CHECKOUT_URLS.cloudDma],
   ['/go/cloud', CHECKOUT_URLS.cloud],

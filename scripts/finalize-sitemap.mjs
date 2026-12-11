@@ -4,11 +4,11 @@ import path from 'node:path';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const source = path.join(dist, 'sitemap-0.xml');
-const siteOrigin = 'https://buyrobruncheats.net';
+const siteOrigin = 'https://deltaforce-cheats.net';
 const URLSET_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
 if (!fs.existsSync(source)) {
-  console.error('finalize-sitemap: dist/sitemap-0.xml not found — run astro build first.');
+  console.error('finalize-sitemap: dist/sitemap-0.xml not found , run astro build first.');
   process.exit(1);
 }
 
@@ -51,7 +51,7 @@ function parseUrlBlock(block) {
 function canonicalLoc(loc) {
   const url = new URL(loc);
   url.protocol = 'https:';
-  url.hostname = 'buyrobruncheats.net';
+  url.hostname = 'deltaforce-cheats.net';
   url.search = '';
   url.hash = '';
   let pathname = url.pathname;
@@ -130,7 +130,7 @@ const indexLastmodXml = indexLastmod ? `\n    <lastmod>${indexLastmod}</lastmod>
 
 writeUrlset(path.join(dist, 'sitemap-pages.xml'), pageEntries);
 writeUrlset(path.join(dist, 'sitemap-blog.xml'), blogEntries);
-// Forum is noindex — do not publish a forum sitemap child.
+// Forum is noindex , do not publish a forum sitemap child.
 const forumSitemapPath = path.join(dist, 'sitemap-forum.xml');
 if (fs.existsSync(forumSitemapPath)) fs.unlinkSync(forumSitemapPath);
 

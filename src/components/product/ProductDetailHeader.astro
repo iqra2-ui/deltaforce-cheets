@@ -13,33 +13,33 @@ interface Props {
 const { product } = Astro.props;
 const buyLink = externalLinkProps(product.buyUrl);
 
-/** H1 with brand keyword — long SEO title stays in <title>/OG. Cards keep short labels. */
+/** H1 with brand keyword , long SEO title stays in <title>/OG. Cards keep short labels. */
 const utilityH1: Record<string, string> = {
-  'hwid-spoofer': 'ROB RUN HWID Spoofer',
-  ugc: 'ROB RUN UGC Recovery',
-  'skin-changer': 'ROB RUN Skin Changer',
-  'cloud-dma': 'ROB RUN Cloud DMA',
+  'hwid-spoofer': 'Delta Force HWID Spoofer',
+  ugc: 'Delta Force UGC Recovery',
+  'skin-changer': 'Delta Force Skin unlock',
+  'cloud-dma': 'Delta Force Cloud DMA',
 };
 
 const displayName =
   product.kind === 'tier'
     ? product.name === 'Elite'
-      ? 'ROB RUN Elite Cheats'
-      : `ROB RUN ${product.name} Cheats`
+      ? 'Delta Force Elite Cheats'
+      : `Delta Force ${product.name} Cheats`
     : utilityH1[product.slug] ?? catalogCardTitle(product.slug, product.name);
 
 const badgePrimary =
   product.slug === 'elite'
-    ? 'Rob Run Cheats'
+    ? 'Delta Force Cheats'
     : product.slug === 'hwid-spoofer'
       ? 'HWID Spoofer'
       : product.slug === 'ugc'
         ? 'UGC recovery'
         : product.slug === 'skin-changer'
-          ? 'Skin Changer'
+          ? 'Skin unlock'
           : product.slug === 'cloud-dma'
             ? 'Cloud DMA'
-            : product.badge || 'ROB RUN';
+            : product.badge || 'Delta Force';
 
 const badgeSecondary =
   product.slug === 'elite'

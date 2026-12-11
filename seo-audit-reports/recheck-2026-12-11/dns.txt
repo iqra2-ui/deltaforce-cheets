@@ -1,0 +1,7 @@
+
+Name                        Type TTL   Section    PrimaryServer               NameAdministrator           SerialNumber
+----                        ---- ---   -------    -------------               -----------------           ------------
+deltaforce-cheats.net       SOA  1800  Authority  arnold.ns.cloudflare.com    dns.cloudflare.com          2419580642  
+
+
+

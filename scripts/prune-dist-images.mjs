@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** Drop source PNGs from dist — pages serve WebP variants only. */
+/** Drop source PNGs from dist , pages serve WebP variants only. */
 const distImages = path.resolve('dist/images');
 let removed = 0;
 let bytes = 0;

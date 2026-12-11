@@ -116,7 +116,7 @@ async function initHeroCarousels(root: ParentNode = document) {
       // No instance yet.
     }
 
-    // stopOnInteraction MUST be false when stopOnMouseEnter is true —
+    // stopOnInteraction MUST be false when stopOnMouseEnter is true ,
     // otherwise mouseleave never resumes (embla-carousel-autoplay behavior).
     const autoplay = Autoplay({
       delay: HERO_AUTOPLAY_MS,
@@ -150,7 +150,7 @@ async function initHeroCarousels(root: ParentNode = document) {
     );
     io.observe(carouselRoot);
 
-    // Kick once after layout — covers late image/size settles.
+    // Kick once after layout , covers late image/size settles.
     requestAnimationFrame(() => ensurePlaying(autoplay));
   });
 }

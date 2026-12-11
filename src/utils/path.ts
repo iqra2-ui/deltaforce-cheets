@@ -28,12 +28,16 @@ export const LEGACY_PATH_MAP: Record<string, string> = {
   '/compare/hwid-vs-new-account/': `${PRODUCT_BASE}hwid-spoofer/`,
   '/compare/cheats-vs-utilities': `${PRODUCT_BASE}utilities/`,
   '/compare/cheats-vs-utilities/': `${PRODUCT_BASE}utilities/`,
-  '/compare/safe-setup-checklist': '/blog/are-robrun-cheats-safe/',
-  '/compare/safe-setup-checklist/': '/blog/are-robrun-cheats-safe/',
+  '/compare/safe-setup-checklist': '/blog/are-deltaforce-cheats-safe/',
+  '/compare/safe-setup-checklist/': '/blog/are-deltaforce-cheats-safe/',
+  '/blog/are-deltaforce-cheatss-safe': '/blog/are-deltaforce-cheats-safe/',
+  '/blog/are-deltaforce-cheatss-safe/': '/blog/are-deltaforce-cheats-safe/',
   '/contact': '/support/',
   '/contact/': '/support/',
-  '/blog/valve-error': '/blog/eac-error/',
-  '/blog/valve-error/': '/blog/eac-error/',
+  '/blog/valve-error': '/blog/ace-error/',
+  '/blog/valve-error/': '/blog/ace-error/',
+  '/blog/eac-error': '/blog/ace-error/',
+  '/blog/eac-error/': '/blog/ace-error/',
   [`${PRODUCT_BASE}lite`]: `${PRODUCT_BASE}elite/`,
   [`${PRODUCT_BASE}lite/`]: `${PRODUCT_BASE}elite/`,
   [`${PRODUCT_BASE}pro`]: `${PRODUCT_BASE}elite/`,
@@ -70,13 +74,14 @@ export const ROUTES = {
   about: '/about/',
   support: '/support/',
   privacy: '/privacy/',
+  status: '/status/',
 } as const;
 
 export function blogPostPath(slug: string): string {
   return `/blog/${slug}/`;
 }
 
-/** @deprecated Use productPath — cheat tier pages live under products. */
+/** @deprecated Use productPath , cheat tier pages live under products. */
 export function cheatPath(slug: string): string {
   return productPath(slug);
 }

@@ -3,7 +3,7 @@
 /* Site-specific globals (Tailwind + Starwind live in starwind.css).
    Page CSS is imported only where used to keep inlined HTML smaller. */
 
-/* Centered page sections — max width matches Tailwind max-w-6xl */
+/* Centered page sections , max width matches Tailwind max-w-6xl */
 .section-shell {
   width: 100%;
   max-width: 72rem;
@@ -17,7 +17,7 @@
   text-align: center;
 }
 
-/* Shared section header — left by default; opt in with --center */
+/* Shared section header , left by default; opt in with --center */
 .section-header {
   width: 100%;
   max-width: 42rem;
@@ -167,7 +167,7 @@ html.fonts-pending body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Lucide icons via Icon.astro — white in dark mode; muted + primary accents in light */
+/* Lucide icons via Icon.astro , white in dark mode; muted + primary accents in light */
 .icon-app {
   color: #ffffff;
   transition: color 0.2s ease;
@@ -215,7 +215,7 @@ html:not(.dark) #why-us .why-compare-other-card :hover .icon-app {
   color: var(--muted-foreground);
 }
 
-/* Dark mode — icons stay white (including primary modifier, hovers, utilities) */
+/* Dark mode , icons stay white (including primary modifier, hovers, utilities) */
 html.dark .icon-app,
 html.dark .icon-app.icon-app--primary,
 html.dark .icon-app:hover,
@@ -277,7 +277,7 @@ html.dark #why-us .why-compare-other-card :hover .icon-app {
   top: 1rem;
 }
 
-/* Navbar brand: gun icon → expands to “Rob Run Cheats” on hover */
+/* Navbar brand: circular favicon + “Delta Force Cheats” */
 .nav-brand {
   display: inline-flex;
   min-width: 0;
@@ -288,12 +288,6 @@ html.dark #why-us .why-compare-other-card :hover .icon-app {
   overflow: hidden;
   color: var(--foreground);
   text-decoration: none;
-  transition: gap 0.35s ease;
-}
-
-.nav-brand:hover,
-.nav-brand:focus-visible {
-  gap: 0.55rem;
 }
 
 .nav-brand:focus-visible {
@@ -304,76 +298,56 @@ html.dark #why-us .why-compare-other-card :hover .icon-app {
 
 .nav-brand__icon {
   display: inline-flex;
-  width: 4.75rem;
-  height: 2.85rem;
+  width: 2.5rem;
+  height: 2.5rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: 0;
   background: transparent;
-  perspective: 420px;
-  transition: transform 0.35s ease;
+  transition: transform 0.25s ease;
 }
 
 .nav-brand:hover .nav-brand__icon,
 .nav-brand:focus-visible .nav-brand__icon {
-  transform: rotate(-6deg) translateY(-1px);
+  transform: scale(1.05);
 }
 
 .nav-brand__mark {
-  width: 4.4rem;
-  height: 2.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   object-fit: contain;
   object-position: center;
   display: block;
-  border-radius: 0;
+  border-radius: 9999px;
   background: transparent;
-  filter:
-    drop-shadow(0 1px 0 color-mix(in oklch, var(--foreground) 18%, transparent))
-    drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45))
-    drop-shadow(0 0 12px color-mix(in oklch, var(--primary) 28%, transparent));
-  transform: rotateX(12deg) rotateY(-18deg) rotateZ(-2deg);
-  transform-style: preserve-3d;
-  transition:
-    transform 0.35s ease,
-    filter 0.35s ease;
-}
-
-.nav-brand:hover .nav-brand__mark,
-.nav-brand:focus-visible .nav-brand__mark {
-  transform: rotateX(8deg) rotateY(-10deg) rotateZ(0deg) scale(1.06);
-  filter:
-    drop-shadow(0 1px 0 color-mix(in oklab, white 22%, transparent))
-    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0 16px color-mix(in oklch, var(--primary) 42%, transparent));
 }
 
 .nav-brand__text {
   display: inline-block;
   max-width: 0;
   overflow: hidden;
+  opacity: 0;
   white-space: nowrap;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1;
-  opacity: 0;
-  transform: translateX(-0.35rem);
   transition:
-    max-width 0.4s ease,
-    opacity 0.28s ease,
-    transform 0.35s ease;
+    max-width 0.32s ease,
+    opacity 0.22s ease,
+    margin-left 0.32s ease;
 }
 
 .nav-brand:hover .nav-brand__text,
 .nav-brand:focus-visible .nav-brand__text {
   max-width: 14rem;
+  margin-left: 0.55rem;
   opacity: 1;
-  transform: translateX(0);
 }
 
-/* Navbar (desktop + mobile sheet): primary on hover only — not when .is-active */
+/* Navbar (desktop + mobile sheet): primary on hover only , not when .is-active */
 a.nav-link[data-nav-link].is-active {
   color: var(--muted-foreground);
 }
@@ -410,6 +384,43 @@ html.dark a.nav-link[data-nav-link]:hover .icon-app {
 .blog-toc-link.is-active {
   color: var(--primary);
   font-weight: 600;
+}
+
+.hero-status-pill__dot {
+  position: absolute;
+  top: -0.15rem;
+  right: -0.15rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px var(--background);
+}
+
+.hero-status-pill__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #22c55e;
+  animation: hero-status-dot-pulse 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-status-pill__dot::after {
+    animation: none;
+  }
+}
+
+@keyframes hero-status-dot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
 }
 
 .hero-status-marquee {
@@ -679,7 +690,7 @@ html:not(.dark) .slide-reveal-btn .slide-reveal-btn__icon .icon-app:hover {
   font-size: 1rem;
 }
 
-/* Deployment / setup guide (3-step cards — reference layout) */
+/* Deployment / setup guide (3-step cards , reference layout) */
 .deployment-section {
   background: var(--background);
 }
@@ -881,7 +892,7 @@ html:not(.dark) .deployment-cta-secondary:hover {
   color: var(--muted-foreground);
 }
 
-/* Why us — centered comparison (reference layout) */
+/* Why us , centered comparison (reference layout) */
 .why-compare-features {
   padding-top: 5.25rem;
 }

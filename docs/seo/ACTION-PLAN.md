@@ -1,5 +1,5 @@
-# Ranking action plan — buyrobruncheats.net
+# Ranking action plan , deltaforce-cheats.net
 
-Site brand: **Rob Run Cheat** · domain **buyrobruncheats.net** · game **ROB RUN** (Kefir / Steam / Easy Anti-Cheat).
+Site brand: **Delta Force Cheats** · domain **deltaforce-cheats.net** · game **Delta Force** (Team Jade / TiMi / Level Infinite · Anti-Cheat Expert ACE).
 
-Keep product, blog, FAQ, and support copy ROB RUN-only. Do not reintroduce other-game brand strings.
+Keep product, blog, FAQ, and support copy Delta Force-only. Do not reintroduce other-game brand strings.

@@ -22,13 +22,15 @@ const {
     <video
       class="hero-video__media"
       data-hero-video-el
-      src={src}
       poster={poster}
-      preload="metadata"
+      preload="auto"
       playsinline
+      webkit-playsinline
       controls={false}
       aria-label={alt}
-    ></video>
+    >
+      <source src={src} type="video/mp4" />
+    </video>
     <p class="sr-only">{alt}</p>
 
     <button
@@ -83,19 +85,6 @@ const {
             <path d="m16 9 6 6"></path>
           </svg>
         </button>
-        <label class="hero-video__volume-wrap">
-          <span class="sr-only">Volume</span>
-          <input
-            type="range"
-            class="hero-video__volume-slider"
-            data-hero-video-volume
-            min="0"
-            max="100"
-            value="70"
-            step="1"
-            aria-label="Volume"
-          />
-        </label>
       </div>
 
       <span class="hero-video__time" data-hero-video-time aria-live="off">0:00 / 0:00</span>
@@ -164,8 +153,8 @@ const {
     pointer-events: none;
   }
 
-  .hero-video__frame:hover .hero-video__center,
-  .hero-video__center:focus-visible {
+  .hero-video.is-playing .hero-video__frame:hover .hero-video__center,
+  .hero-video.is-playing .hero-video__center:focus-visible {
     opacity: 1;
     pointer-events: auto;
   }
@@ -195,15 +184,13 @@ const {
     opacity: 1;
   }
 
-  .hero-video__seek-wrap,
-  .hero-video__volume-wrap {
+  .hero-video__seek-wrap {
     display: flex;
     align-items: center;
     margin: 0;
   }
 
-  .hero-video__seek,
-  .hero-video__volume-slider {
+  .hero-video__seek {
     width: 100%;
     height: 0.35rem;
     appearance: none;
@@ -213,8 +200,7 @@ const {
     accent-color: #6f00ff;
   }
 
-  .hero-video__seek::-webkit-slider-thumb,
-  .hero-video__volume-slider::-webkit-slider-thumb {
+  .hero-video__seek::-webkit-slider-thumb {
     appearance: none;
     width: 0.85rem;
     height: 0.85rem;
@@ -226,8 +212,6 @@ const {
   .hero-video__volume {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-width: 7rem;
   }
 
   .hero-video__mute {
@@ -247,10 +231,6 @@ const {
     background: color-mix(in oklch, white 14%, transparent);
   }
 
-  .hero-video__volume-slider {
-    width: 5rem;
-  }
-
   .hero-video__time {
     font-size: 0.7rem;
     font-variant-numeric: tabular-nums;
@@ -259,14 +239,6 @@ const {
   }
 
   @media (max-width: 640px) {
-    .hero-video__volume {
-      min-width: 0;
-    }
-
-    .hero-video__volume-wrap {
-      display: none;
-    }
-
     .hero-video__time {
       font-size: 0.65rem;
     }
@@ -285,7 +257,6 @@ const {
     const video = root.querySelector<HTMLVideoElement>('[data-hero-video-el]');
     const toggle = root.querySelector<HTMLButtonElement>('[data-hero-video-toggle]');
     const seek = root.querySelector<HTMLInputElement>('[data-hero-video-seek]');
-    const volume = root.querySelector<HTMLInputElement>('[data-hero-video-volume]');
     const mute = root.querySelector<HTMLButtonElement>('[data-hero-video-mute]');
     const timeEl = root.querySelector<HTMLElement>('[data-hero-video-time]');
     const playIcon = toggle?.querySelector<HTMLElement>('[data-icon="play"]');
@@ -293,10 +264,10 @@ const {
     const volOn = mute?.querySelector<SVGElement>('[data-vol-on]');
     const volOff = mute?.querySelector<SVGElement>('[data-vol-off]');
 
-    if (!video || !toggle || !seek || !volume || !mute || !timeEl) return;
+    if (!video || !toggle || !seek || !mute || !timeEl) return;
 
     let seeking = false;
-    video.volume = Number(volume.value) / 100;
+    video.volume = 0.7;
 
     const syncPlayUi = () => {
       const playing = !video.paused && !video.ended;
@@ -324,9 +295,15 @@ const {
     toggle.addEventListener('click', async () => {
       if (video.paused || video.ended) {
         try {
+          video.muted = false;
           await video.play();
         } catch {
-          /* autoplay policies / user gesture issues */
+          try {
+            video.muted = true;
+            await video.play();
+          } catch (err) {
+            console.error('Hero video play failed', err);
+          }
         }
       } else {
         video.pause();
@@ -345,20 +322,10 @@ const {
       syncTime();
     });
 
-    volume.addEventListener('input', () => {
-      const next = Number(volume.value) / 100;
-      video.volume = next;
-      video.muted = next === 0;
-      syncMuteUi();
-    });
-
     mute.addEventListener('click', () => {
       if (video.muted || video.volume === 0) {
         video.muted = false;
-        if (video.volume === 0) {
-          video.volume = 0.7;
-          volume.value = '70';
-        }
+        if (video.volume === 0) video.volume = 0.7;
       } else {
         video.muted = true;
       }

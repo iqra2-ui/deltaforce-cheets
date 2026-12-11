@@ -12,6 +12,8 @@ export interface BlogFaq {
   a: string;
 }
 
+export type BlogSearchIntent = 'informational' | 'commercial' | 'transactional';
+
 export interface BlogPostFull extends BlogPost {
   featured?: boolean;
   author?: string;
@@ -19,9 +21,11 @@ export interface BlogPostFull extends BlogPost {
   imageAlt?: string;
   /** Full document title (≤60 chars). When set, used instead of pageTitle(title). */
   seoTitle?: string;
+  /** Search-intent class for titles/CTAs (informational answer-first, commercial compare, transactional buy). */
+  searchIntent?: BlogSearchIntent;
   /** Primary guide this keyword post supports (canonical depth URL). */
   supportOf?: string;
-  /** Article-specific FAQ — rendered on-page only (no FAQPage JSON-LD). */
+  /** Article-specific FAQ , rendered on-page only (no FAQPage JSON-LD). */
   faqs?: BlogFaq[];
   body: BlogBlock[];
 }

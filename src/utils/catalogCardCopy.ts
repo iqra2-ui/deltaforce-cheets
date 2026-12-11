@@ -2,7 +2,7 @@
 export function catalogCardTitle(slug: string, fallback: string): string {
   switch (slug) {
     case 'elite':
-      return 'Rob Run Cheats';
+      return 'Delta Force Cheats';
     case 'hwid-spoofer':
       return 'HWID Spoofer';
     case 'ugc':
@@ -14,7 +14,7 @@ export function catalogCardTitle(slug: string, fallback: string): string {
     case 'unlock-all':
       return 'Skin Unlock';
     case 'skin-changer':
-      return 'Skin Changer';
+      return 'Skin unlock';
     case 'cloud-dma':
       return 'Cloud DMA';
     default:
@@ -48,9 +48,9 @@ export function catalogCardEyebrow(slug: string, fallback?: string): string {
 export function catalogCardDesc(slug: string, fallback: string): string {
   switch (slug) {
     case 'elite':
-      return 'ESP, soft aim, banks & roulette markers, HUD helpers and Open World tools.';
+      return 'ESP, soft aim, loot ESP and map overlay, HUD helpers and Warfare tools.';
     case 'hwid-spoofer':
-      return 'Rotate hardware IDs after a Easy Anti-Cheat flag.';
+      return 'Rotate hardware IDs after a Anti-Cheat Expert (ACE) flag.';
     case 'ugc':
       return 'Structured appeals for Steam holds and account bans.';
     case 'lite':
@@ -62,7 +62,7 @@ export function catalogCardDesc(slug: string, fallback: string): string {
     case 'skin-changer':
       return 'Unlock weapon and character cosmetics on your client.';
     case 'cloud-dma':
-      return 'Cloud memory layer for the loader—no local DMA card.';
+      return 'Cloud DMA loader for the cheat stack. No local DMA card required.';
     default:
       return fallback;
   }
@@ -77,7 +77,7 @@ export function catalogBuyLabel(slug: string): string {
     case 'ugc':
       return 'Get UGC';
     case 'skin-changer':
-      return 'Get Skin Changer';
+      return 'Get Skin unlock';
     case 'cloud-dma':
       return 'Get Cloud DMA';
     case 'lite':

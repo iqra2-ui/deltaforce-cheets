@@ -1,6 +1,6 @@
 @import './product-experience-section.css';
 
-/* Shop cards — Lite / Pro / Spoofer / UGC */
+/* Shop cards , Lite / Pro / Spoofer / UGC */
 .catalog-grid {
   display: grid;
   gap: 1rem;
@@ -220,7 +220,7 @@
   text-align: left;
 }
 
-/* Product detail — centered layout at all breakpoints */
+/* Product detail , centered layout at all breakpoints */
 .product-detail .section-header,
 .product-detail .section-header--wide,
 .product-detail .deployment-header {
@@ -247,7 +247,7 @@
   justify-content: flex-start;
 }
 
-/* Upper product hero — gallery left, buy column right */
+/* Upper product hero , gallery left, buy column right */
 .product-detail-hero__panel {
   border: 1.5px solid var(--border);
   border-radius: 1.25rem;
@@ -418,7 +418,7 @@
   }
 }
 
-/* Compatibility — definition list rows */
+/* Compatibility , definition list rows */
 .product-compat-list {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -462,7 +462,7 @@
   }
 }
 
-/* Product detail icons — primary tint in light mode only */
+/* Product detail icons , primary tint in light mode only */
 html:not(.dark) .product-icon-well .icon-app,
 html:not(.dark) .product-icon-well:hover .icon-app,
 html:not(.dark) .product-icon-well .icon-app:hover {

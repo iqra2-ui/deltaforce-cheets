@@ -1,11 +1,14 @@
 ---
 import { t } from '../i18n';
 import { compatibilityIcons, heroStatIcons, heroStatusPills } from '../data/sectionIcons';
-import { heroGameplayImages } from '../data/heroGameplayImages';
+import HeroVideoPlayer from './HeroVideoPlayer.astro';
 import Icon from './icons/Icon.astro';
-import ImageSlider from './ImageSlider.astro';
 import SlideRevealButton from './SlideRevealButton.astro';
 import { Badge } from '@/components/starwind/badge';
+import { PRODUCT_BASE } from '../config/site';
+
+const heroVideoAlt =
+  'Delta Force cheat gameplay video showing ESP and aimbot overlays during a live PC match.';
 
 const h = t.hero;
 
@@ -16,14 +19,6 @@ const heroMarqueePills = [
     icon: compatibilityIcons[i] ?? 'check',
   })),
 ];
-
-/** Cap hero slides for LCP while still showcasing the approved screenshot set. */
-const heroSlides = heroGameplayImages.slice(0, 5).map((img) => ({
-  src: img.src,
-  alt: img.alt,
-  caption: img.caption,
-  captionDesc: img.captionDesc,
-}));
 ---
 
 <section
@@ -36,15 +31,19 @@ const heroSlides = heroGameplayImages.slice(0, 5).map((img) => ({
   <div class="relative mx-auto flex max-w-6xl flex-col justify-center px-5">
     <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
       <div class="w-full max-w-xl space-y-6 text-left md:space-y-7 lg:max-w-2xl">
-        <Badge variant="secondary" class="uppercase tracking-wider">{h.eyebrow}</Badge>
+        <Badge
+          href="/status/"
+          variant="secondary"
+          class="hero-status-pill relative uppercase tracking-wider"
+          aria-label="Open live status page"
+        >
+          <span class="hero-status-pill__dot" aria-hidden="true"></span>
+          {h.eyebrow}
+        </Badge>
 
         <h1 id="hero-title" class="text-3xl font-bold normal-case leading-tight tracking-tight md:text-4xl lg:text-5xl">
           {h.title}
         </h1>
-
-        <h2 class="text-2xl font-semibold normal-case leading-snug tracking-tight text-muted-foreground md:text-3xl lg:text-4xl">
-          {h.heading}
-        </h2>
 
         <p class="max-w-xl text-sm leading-relaxed text-neutral-900 dark:text-neutral-300 md:text-base">
           {h.subtitle}
@@ -54,13 +53,13 @@ const heroSlides = heroGameplayImages.slice(0, 5).map((img) => ({
           <SlideRevealButton
             href={h.ctaPrimaryHref}
             label={h.ctaPrimary}
-            revealText={h.ctaDiscord}
+            revealText="Compare & buy"
             variant="primary"
             class="slide-reveal-btn--lg"
             ariaLabel={h.ctaPrimary}
           />
           <a
-            href="/products/robrun-cheat/"
+            href={PRODUCT_BASE}
             class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             Compare products
@@ -76,11 +75,13 @@ const heroSlides = heroGameplayImages.slice(0, 5).map((img) => ({
       </div>
 
       <div class="mx-auto flex w-full max-w-xl flex-col items-center gap-5 lg:mx-0 lg:max-w-none lg:items-end">
-        <ImageSlider
-          id="hero-gameplay-slider"
-          variant="hero"
-          images={heroSlides}
-        />
+        <div class="w-full rounded-xl border border-border bg-card p-2 shadow-sm">
+          <HeroVideoPlayer
+            src="/videos/delta-force-hero.mp4"
+            poster="/videos/delta-force-hero-poster.jpg"
+            alt={heroVideoAlt}
+          />
+        </div>
         <div class="grid w-full grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4 lg:grid-cols-2">
           {h.metrics.map((m, i) => (
             <div class="flex min-w-0 items-center gap-3 rounded-xl border border-border/80 bg-card/70 px-3 py-3 shadow-sm shadow-black/10 transition-colors hover:border-primary/40">

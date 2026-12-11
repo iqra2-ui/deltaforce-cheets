@@ -1,4 +1,4 @@
-/* Blog index cards — clip media only; keep footer outside overflow so bottoms stay clean */
+/* Blog index cards , clip media only; keep footer outside overflow so bottoms stay clean */
 .blog-card {
   isolation: isolate;
   overflow: visible;

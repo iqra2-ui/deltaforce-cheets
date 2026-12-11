@@ -1,11 +1,10 @@
-import { mediaLibrary, mediaById, type MediaAsset } from './mediaLibrary';
+import { mediaById, type MediaAsset } from "./mediaLibrary";
 
-/** Rob Run Cheats gameplay screenshots — every entry includes alt text. */
+/** Delta Force cheat gameplay screenshots. Every entry includes alt text. */
 
 export interface GameplayImage {
   id: string;
   src: string;
-  /** Blog cover / card path (same asset under /images/blog). */
   blogSrc: string;
   alt: string;
   caption: string;
@@ -15,7 +14,7 @@ export interface GameplayImage {
 function fromMedia(asset: MediaAsset): GameplayImage {
   return {
     id: asset.id,
-    src: asset.blogSrc,
+    src: asset.src,
     blogSrc: asset.blogSrc,
     alt: asset.alt,
     caption: asset.caption,
@@ -23,20 +22,19 @@ function fromMedia(asset: MediaAsset): GameplayImage {
   };
 }
 
-/** Stable keys used by product galleries — mapped onto the approved screenshot set. */
 export const gameplayImages = {
-  espMapOverlay: fromMedia(mediaById('rob3-combat')),
-  vehicleEsp: fromMedia(mediaById('vehicle-chase')),
-  combatOverlay: fromMedia(mediaById('aim-assist-close')),
-  aimbotFov: fromMedia(mediaById('robrun-overlay-1')),
-  airEsp: fromMedia(mediaById('heist-interior')),
-  groundEsp: fromMedia(mediaById('underground-police-garage')),
-  mapOverlayIcon: fromMedia(mediaById('map-overlay-combat')),
-  hackResults: fromMedia(mediaById('plaza-firefight')),
-  menuVisuals: fromMedia(mediaById('menu-panel')),
-  menuWorld: fromMedia(mediaById('rob2-loot')),
-  menuAimbot: fromMedia(mediaById('neryz-fight-b')),
-  menuMisc: fromMedia(mediaById('showcase-street-fight')),
+  espMapOverlay: fromMedia(mediaById("df-esp-loot")),
+  vehicleEsp: fromMedia(mediaById("df-menu-hud")),
+  combatOverlay: fromMedia(mediaById("df-player-esp")),
+  aimbotFov: fromMedia(mediaById("df-aimbot-combat")),
+  airEsp: fromMedia(mediaById("df-map-overlay")),
+  groundEsp: fromMedia(mediaById("df-loot-esp")),
+  mapOverlayIcon: fromMedia(mediaById("df-map-overlay")),
+  hackResults: fromMedia(mediaById("df-aimbot-combat")),
+  menuVisuals: fromMedia(mediaById("df-night-combat")),
+  menuWorld: fromMedia(mediaById("df-loot-esp")),
+  menuAimbot: fromMedia(mediaById("df-night-combat")),
+  menuMisc: fromMedia(mediaById("df-menu-hud")),
 } as const satisfies Record<string, GameplayImage>;
 
 export type GameplayImageId = keyof typeof gameplayImages;
@@ -45,11 +43,8 @@ export function getGameplayImage(id: GameplayImageId): GameplayImage {
   return gameplayImages[id];
 }
 
-/** Flat list for cycling blog covers. */
 export const gameplayImageList = Object.values(gameplayImages);
 
-export const NEW_BLOG_COVERS = mediaLibrary.map((m) => m.blogSrc);
-
-export const NEW_BLOG_ALTS: Record<string, string> = Object.fromEntries(
-  mediaLibrary.map((m) => [m.blogSrc, m.alt]),
-);
+export function gameplayImageByIndex(i: number): GameplayImage {
+  return gameplayImageList[i % gameplayImageList.length];
+}

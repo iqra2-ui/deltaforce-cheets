@@ -189,7 +189,7 @@
   color: var(--primary);
 }
 
-/* Star rating filter — adapted from Uiverse.io by PriyanshuGupta28 */
+/* Star rating filter , adapted from Uiverse.io by PriyanshuGupta28 */
 .reviews-rating-filter {
   display: flex;
   flex-wrap: wrap;

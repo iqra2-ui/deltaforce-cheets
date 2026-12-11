@@ -18,7 +18,7 @@ interface Props {
   eager?: boolean;
   /** Show date on image (blog index grid) */
   showDate?: boolean;
-  /** Full-width split hero on blog index — same card UI as grid cards */
+  /** Full-width split hero on blog index , same card UI as grid cards */
   layout?: 'default' | 'featured';
   class?: string;
 }
@@ -60,7 +60,7 @@ const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
     >
       <ResponsiveImage
         src={post.image}
-        alt={post.imageAlt ?? `${post.title} — Rob Run Cheats ESP and soft aim gameplay screenshot`}
+        alt={post.imageAlt ?? `${post.title} , Delta Force Cheats ESP and soft aim gameplay screenshot`}
         width={isFeatured ? 960 : 640}
         height={isFeatured ? 540 : 360}
         widths={isFeatured ? undefined : CARD_IMAGE_WIDTHS}
@@ -133,7 +133,7 @@ const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
     <CardFooter class="blog-card__footer mt-auto rounded-none border-border/80 bg-transparent px-4 pb-6 pt-4 shadow-none sm:px-5 sm:pb-6">
       <p class="blog-card__footer-meta text-sm text-muted-foreground">
         {
-          /* Date already shows on the image when showDate is set — keep footer to one clean row */
+          /* Date already shows on the image when showDate is set , keep footer to one clean row */
           !showDate ? (
             <>
               <Icon name="calendar" size={14} class="blog-card__footer-icon" aria-hidden="true" />

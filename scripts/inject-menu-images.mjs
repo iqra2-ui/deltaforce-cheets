@@ -8,24 +8,24 @@ const productsPath = path.join(root, 'src/data/products.ts');
 
 const menus = {
   menuVisuals: {
-    src: '/images/blog/robrun-pro-clubs-menu-matchday.webp',
-    alt: 'Rob Run cheats Visuals menu showing player ESP toggles for bounding box, fill box, name, distance slider and teammate filters',
-    caption: 'Visuals menu — player ESP toggles',
+    src: '/images/blog/deltaforce-pro-clubs-menu-matchday.webp',
+    alt: 'Delta Force cheats Visuals menu showing player ESP toggles for bounding box, fill box, name, distance slider and teammate filters',
+    caption: 'Visuals menu , player ESP toggles',
   },
   menuWorld: {
-    src: '/images/blog/robrun-utils-menu.webp',
-    alt: 'Rob Run cheats World menu with World ESP and Show Distance toggles on and World Distance slider set to 150m',
-    caption: 'World menu — world ESP distance',
+    src: '/images/blog/deltaforce-utils-menu.webp',
+    alt: 'Delta Force cheats World menu with World ESP and Show Distance toggles on and World Distance slider set to 150m',
+    caption: 'World menu , world ESP distance',
   },
   menuAimbot: {
-    src: '/images/blog/robrun-pro-clubs-menu-matchday.webp',
-    alt: 'Rob Run cheats Aimbot menu with enable on, RMB and Mouse 4 binds, prediction on, FOV size 12 degrees and smoothness 48',
-    caption: 'Aimbot menu — FOV and smoothing',
+    src: '/images/blog/deltaforce-pro-clubs-menu-matchday.webp',
+    alt: 'Delta Force cheats Aimbot menu with enable on, RMB and Mouse 4 binds, prediction on, FOV size 12 degrees and smoothness 48',
+    caption: 'Aimbot menu , FOV and smoothing',
   },
   menuMisc: {
-    src: '/images/blog/robrun-utils-menu.webp',
-    alt: 'Rob Run cheats Misc menu with Insert menu key, stream-proof on, panic key End, config save/load and cloud DMA connected status',
-    caption: 'Misc menu — stream-proof and binds',
+    src: '/images/blog/deltaforce-utils-menu.webp',
+    alt: 'Delta Force cheats Misc menu with Insert menu key, stream-proof on, panic key End, config save/load and cloud DMA connected status',
+    caption: 'Misc menu , stream-proof and binds',
   },
 };
 

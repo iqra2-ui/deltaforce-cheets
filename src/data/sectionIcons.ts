@@ -1,7 +1,7 @@
 import type { IconName } from '../components/icons/types';
 
 export const featureIcons: Record<string, IconName> = {
-  'Banks & Roulette': 'featureUtilitySuite',
+  'Map overlay': 'featureUtilitySuite',
   'Soft Aim / Aim Assist': 'featureAimbot',
   'Aimbot / Soft Aim': 'featureAimbot',
   'Player ESP': 'featureEsp',
@@ -99,7 +99,7 @@ export const productCategoryIcons: Record<string, IconName> = {
 
 export const acquisitionStepIcons: IconName[] = ['acqPackage', 'acqSettings', 'acqZap', 'acqCheck'];
 
-/** After-purchase timeline on product detail — one distinct icon per step */
+/** After-purchase timeline on product detail , one distinct icon per step */
 export const productAcquisitionStepIcons: IconName[] = [
   'liveStatus',
   'acqPackage',
@@ -107,7 +107,7 @@ export const productAcquisitionStepIcons: IconName[] = [
   'acqCheck',
 ];
 
-/** Product detail requirement tiles — prefer compat-style icons where mapped */
+/** Product detail requirement tiles , prefer compat-style icons where mapped */
 export const productRequirementIcons: Partial<Record<IconName, IconName>> = {
   reqWindows: 'compatWindows',
   reqSteam: 'compatSteam',

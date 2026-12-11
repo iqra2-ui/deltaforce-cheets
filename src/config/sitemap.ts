@@ -29,7 +29,7 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
     return undefined;
   }
 
-  // Keep hub + catalog products; drop legacy Lite / Pro / Unlock All detail URLs.
+  // Keep hub + catalog products; drop legacy Lite / Pro / unlock-all detail URLs.
   if (
     path.startsWith(PRODUCT_BASE) &&
     path !== PRODUCT_BASE &&
@@ -41,7 +41,7 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
 
   const canonical = new URL(item.url);
   canonical.protocol = 'https:';
-  canonical.hostname = 'buyrobruncheats.net';
+  canonical.hostname = 'deltaforce-cheats.net';
   canonical.search = '';
   canonical.hash = '';
   if (canonical.pathname !== '/' && !canonical.pathname.endsWith('/')) {
@@ -49,7 +49,7 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
   }
   item.url = canonical.href;
 
-  // Only stamp lastmod when we have a real content date — never the build day.
+  // Only stamp lastmod when we have a real content date , never the build day.
   delete item.lastmod;
 
   if (path === '/') {
@@ -65,7 +65,7 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
   }
 
   if (path.startsWith('/blog/')) {
-    // Secondary intent posts canonicalize to a primary URL — omit from sitemap.
+    // Secondary intent posts canonicalize to a primary URL , omit from sitemap.
     const post = blogPosts.find((p) => `/blog/${p.slug}/` === path);
     if (post?.supportOf) return undefined;
 
@@ -79,6 +79,12 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
   if (path.startsWith('/products/')) {
     item.priority = 0.8;
     item.changefreq = 'weekly';
+    return item;
+  }
+
+  if (path === '/status/') {
+    item.priority = 0.8;
+    item.changefreq = 'daily';
     return item;
   }
 

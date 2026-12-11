@@ -16,7 +16,7 @@ const masters = fs
   .sort();
 
 if (masters.length === 0) {
-  console.error('No approved hero masters found — run import-supabase-media.mjs first');
+  console.error('No approved hero masters found , run import-supabase-media.mjs first');
   process.exit(1);
 }
 
@@ -90,7 +90,7 @@ for (const file of walk(path.join(root, 'src'))) {
 }
 
 const first = masters[0];
-const firstAlt = alts.get(first) || 'ROB RUN gameplay screenshot with ESP overlays';
+const firstAlt = alts.get(first) || 'Delta Force gameplay screenshot with ESP overlays';
 
 const indexPath = path.join(root, 'src/pages/index.astro');
 let indexHtml = fs.readFileSync(indexPath, 'utf8');

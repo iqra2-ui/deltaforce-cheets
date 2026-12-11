@@ -1,7 +1,7 @@
-export const SITE_DOMAIN = 'buyrobruncheats.net';
+export const SITE_DOMAIN = 'deltaforce-cheats.net';
 export const SITE_URL = `https://${SITE_DOMAIN}`;
-export const PRODUCT_BASE = '/products/robrun-cheat/';
-export const TITLE_PREFIX = 'Buy Rob Run Cheats';
+export const PRODUCT_BASE = '/products/deltaforce-cheats/';
+export const TITLE_PREFIX = 'Delta Force Cheats';
 export const SUPPORT_EMAIL = `support@${SITE_DOMAIN}`;
 /** Discord invite for support tickets. Override with PUBLIC_DISCORD_URL. */
 export const DISCORD_URL =

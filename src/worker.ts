@@ -1,23 +1,23 @@
 /**
- * Cloudflare Worker: 301 www/http (+ alternate hosts) → https://buyrobruncheats.net, then static assets.
+ * Cloudflare Worker: 301 www/http (+ alternate hosts) → https://deltaforce-cheats.net, then static assets.
  * Requires assets.run_worker_first = true so this runs before index.html is served.
  */
 export interface Env {
   ASSETS: Fetcher;
 }
 
-const CANONICAL_HOST = 'buyrobruncheats.net';
+const CANONICAL_HOST = 'deltaforce-cheats.net';
 const LEGACY_HOSTS = new Set([
-  'buyrobruncheats.org',
-  'www.buyrobruncheats.org',
-  'robrun-cheats.com',
-  'www.robrun-cheats.com',
-  'robrun-hacks.net',
-  'www.robrun-hacks.net',
-  'robrun-hacks.org',
-  'www.robrun-hacks.org',
-  'robruncheat.net',
-  'www.robruncheat.net',
+  'buydeltaforcecheats.org',
+  'www.buydeltaforcecheats.org',
+  'deltaforce-cheatss.com',
+  'www.deltaforce-cheatss.com',
+  'deltaforce-hacks.net',
+  'www.deltaforce-hacks.net',
+  'deltaforce-hacks.org',
+  'www.deltaforce-hacks.org',
+  'deltaforcecheat.net',
+  'www.deltaforcecheat.net',
 ]);
 
 function needsHostRedirect(request: Request, url: URL): boolean {

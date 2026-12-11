@@ -1,4 +1,4 @@
-/* How it works — index.html arc + steps locked to path coordinates (viewBox 120×920) */
+/* How it works , index.html arc + steps locked to path coordinates (viewBox 120×920) */
 .workflow-section {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -101,7 +101,7 @@ html:not(.dark) .workflow-section {
   --wf-ml-right: calc(var(--wf-arc-left) + 76 / 120 * var(--wf-arc-width) - var(--wf-circle-r));
 
   position: relative;
-  /* 80% of prior timeline height — arc/steps use % tops so alignment stays the same */
+  /* 80% of prior timeline height , arc/steps use % tops so alignment stays the same */
   min-height: 28.8rem;
   padding: 0.5rem 0 2rem;
 }

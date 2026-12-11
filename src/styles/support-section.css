@@ -1,4 +1,4 @@
-/* Support section — layout only (background matches other sections via Tailwind) */
+/* Support section , layout only (background matches other sections via Tailwind) */
 .support-section__inner {
   position: relative;
 }

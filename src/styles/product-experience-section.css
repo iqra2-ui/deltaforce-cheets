@@ -1,4 +1,4 @@
-/* Product experience — combined preview + after purchase (product detail only) */
+/* Product experience , combined preview + after purchase (product detail only) */
 
 .product-experience {
   background: color-mix(in oklch, var(--muted) 22%, var(--background));
@@ -193,7 +193,7 @@
   }
 }
 
-/* Access column — flat layout (no card) */
+/* Access column , flat layout (no card) */
 .product-experience__access-body {
   display: flex;
   flex: 1;

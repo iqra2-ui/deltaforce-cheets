@@ -1,0 +1,50 @@
+{
+  "url": "c:\\Users\\3Tee System\\Downloads\\deltaforce-cheats.net-main\\brrchs.net\\seo-audit-reports\\recheck-2026-12-11\\html\\home.html",
+  "score": 63,
+  "signals": {
+    "authors": [
+      "Delta Force Cheats"
+    ],
+    "credential_markers": [
+      "Expert"
+    ],
+    "first_hand_experience_markers": [],
+    "policy_links": [
+      {
+        "href": "/about/",
+        "text": "Status verification & editorial",
+        "rel": []
+      }
+    ],
+    "trust_links": [
+      {
+        "href": "/about/",
+        "text": "About Delta Force Cheats store",
+        "rel": []
+      },
+      {
+        "href": "/about/",
+        "text": "Status verification & editorial",
+        "rel": []
+      },
+      {
+        "href": "/about/",
+        "text": "About",
+        "rel": []
+      },
+      {
+        "href": "/privacy/",
+        "text": "Privacy Policy",
+        "rel": []
+      },
+      {
+        "href": "/terms/",
+        "text": "Terms & Conditions",
+        "rel": []
+      }
+    ],
+    "external_citations": 3
+  },
+  "issues": [],
+  "fetch_error": null
+}

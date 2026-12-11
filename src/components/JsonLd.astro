@@ -4,7 +4,7 @@ interface Props {
 }
 
 const { data } = Astro.props;
-/** One script per node — avoids root @graph objects without @type (validator noise). */
+/** One script per node , avoids root @graph objects without @type (validator noise). */
 const graphs = Array.isArray(data) ? data : [data];
 ---
 

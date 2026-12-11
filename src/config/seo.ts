@@ -2,14 +2,14 @@ import { t } from '../i18n';
 import { DISCORD_URL, SITE_DOMAIN as INDEXNOW_HOST_NAME, SITE_URL } from './site';
 import { getPageSeoEntry } from './pageSeo';
 
-/** Canonical origin — always from site.ts (never drift from i18n copy). */
+/** Canonical origin , always from site.ts (never drift from i18n copy). */
 export const SITE_ORIGIN = SITE_URL;
 
-export const DEFAULT_OG_IMAGE = '/images/blog/showcase-street-fight-og.webp';
+export const DEFAULT_OG_IMAGE = '/images/blog/df-esp-loot.webp';
 
 export const GA_MEASUREMENT_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
 
-/** @example @robrunhacks */
+/** @example @deltaforcehacks */
 export const TWITTER_SITE = import.meta.env.PUBLIC_TWITTER_SITE as string | undefined;
 
 export const TWITTER_CREATOR = import.meta.env.PUBLIC_TWITTER_CREATOR as string | undefined;

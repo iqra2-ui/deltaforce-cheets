@@ -18,8 +18,8 @@ function ok(label) {
   console.log(`PASS  ${label}`);
 }
 function fail(label, detail = '') {
-  failures.push(`${label}${detail ? ` — ${detail}` : ''}`);
-  console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ''}`);
+  failures.push(`${label}${detail ? ` , ${detail}` : ''}`);
+  console.error(`FAIL  ${label}${detail ? ` , ${detail}` : ''}`);
 }
 
 function walk(dir, exts = null) {
@@ -43,7 +43,7 @@ function read(file) {
 
 // 1) Build output exists
 if (!fs.existsSync(dist)) {
-  fail('Whole build clean', 'dist/ missing — run npm run build first');
+  fail('Whole build clean', 'dist/ missing , run npm run build first');
 } else {
   const htmlPages = walk(dist, ['.html']).filter((f) => !f.includes(`${path.sep}404`));
   if (htmlPages.length < 10) fail('Whole build clean', `only ${htmlPages.length} HTML pages`);
@@ -62,30 +62,30 @@ if (!fs.existsSync(robotsPath)) {
 } else {
   const robots = read(robotsPath);
   if (!/sitemap:/i.test(robots)) fail('sitemap.xml and robots.txt', 'robots.txt has no Sitemap: line');
-  else if (!/Sitemap:\s*https:\/\/buyrobruncheats\.net\/sitemap-index\.xml/i.test(robots)) {
-    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://buyrobruncheats.net/sitemap-index.xml');
-  } else ok('robots.txt live with Sitemap pointing at buyrobruncheats.net');
+  else if (!/Sitemap:\s*https:\/\/buydeltaforcecheats\.net\/sitemap-index\.xml/i.test(robots)) {
+    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://deltaforce-cheats.net/sitemap-index.xml');
+  } else ok('robots.txt live with Sitemap pointing at deltaforce-cheats.net');
 }
 const sitemapIndexPath = path.join(dist, 'sitemap-index.xml');
 const sitemapPagesPath = path.join(dist, 'sitemap-pages.xml');
 const sitemapBlogPath = path.join(dist, 'sitemap-blog.xml');
 const sitemap0Path = path.join(dist, 'sitemap-0.xml');
 const requiredSitemapUrls = [
-  'https://buyrobruncheats.net/',
-  'https://buyrobruncheats.net/products/robrun-cheat/',
-  'https://buyrobruncheats.net/products/robrun-cheat/elite/',
-  'https://buyrobruncheats.net/blog/',
-  'https://buyrobruncheats.net/faq/',
-  'https://buyrobruncheats.net/support/',
-  'https://buyrobruncheats.net/reviews/',
+  'https://deltaforce-cheats.net/',
+  'https://deltaforce-cheats.net/products/deltaforce-cheats/',
+  'https://deltaforce-cheats.net/products/deltaforce-cheats/elite/',
+  'https://deltaforce-cheats.net/blog/',
+  'https://deltaforce-cheats.net/faq/',
+  'https://deltaforce-cheats.net/support/',
+  'https://deltaforce-cheats.net/reviews/',
 ];
 if (!fs.existsSync(sitemapIndexPath)) {
   fail('sitemap.xml and robots.txt', 'sitemap-index.xml missing in dist');
 } else {
   const indexSm = read(sitemapIndexPath);
   const missingChildren = [];
-  if (!indexSm.includes('https://buyrobruncheats.net/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
-  if (!indexSm.includes('https://buyrobruncheats.net/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
+  if (!indexSm.includes('https://deltaforce-cheats.net/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
+  if (!indexSm.includes('https://deltaforce-cheats.net/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
   if (!fs.existsSync(sitemapPagesPath)) missingChildren.push('sitemap-pages.xml file');
   if (!fs.existsSync(sitemapBlogPath)) missingChildren.push('sitemap-blog.xml file');
   if (!fs.existsSync(sitemap0Path)) missingChildren.push('sitemap-0.xml file');
@@ -95,18 +95,18 @@ if (!fs.existsSync(sitemapIndexPath)) {
     const urlSource = fs.existsSync(sitemap0Path) ? read(sitemap0Path) : `${read(sitemapPagesPath)}\n${read(sitemapBlogPath)}`;
     const miss = requiredSitemapUrls.filter((u) => !urlSource.includes(u));
     const hasForum = /\/forum\//.test(urlSource);
-    const hasLegacyProducts = /\/products\/robrun-cheat\/(?:lite|pro|unlock-all)\//.test(urlSource);
+    const hasLegacyProducts = /\/products\/deltaforce-cheats\/(?:lite|pro|unlock-all)\//.test(urlSource);
     if (miss.length) fail('sitemap.xml and robots.txt', `sitemap missing: ${miss.join(', ')}`);
     else if (hasForum) fail('sitemap.xml and robots.txt', 'sitemap still lists /forum/ URLs');
     else if (hasLegacyProducts) fail('sitemap.xml and robots.txt', 'sitemap lists noindex legacy product URLs');
     else ok(`sitemap index + children OK (${requiredSitemapUrls.length} core URLs checked)`);
 
     const allLocs = [...urlSource.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    const badScheme = allLocs.filter((loc) => !loc.startsWith('https://buyrobruncheats.net/'));
+    const badScheme = allLocs.filter((loc) => !loc.startsWith('https://deltaforce-cheats.net/'));
     const httpLocs = allLocs.filter((loc) => loc.startsWith('http://'));
     if (httpLocs.length) fail('sitemap HTTPS', `http loc(s): ${httpLocs.slice(0, 5).join(', ')}`);
     else if (badScheme.length) fail('sitemap HTTPS', `non-canonical host loc(s): ${badScheme.slice(0, 5).join(', ')}`);
-    else ok(`sitemap HTTPS: ${allLocs.length} locs on https://buyrobruncheats.net/`);
+    else ok(`sitemap HTTPS: ${allLocs.length} locs on https://deltaforce-cheats.net/`);
   }
 }
 
@@ -123,16 +123,16 @@ if (!fs.existsSync(sitemapIndexPath)) {
     fs.existsSync(sitemapBlogPath) ? read(sitemapBlogPath) : '',
   ].join('\n');
 
-  const orgHits = [robots, llms, smBlob, home].filter((t) => /buyrobruncheats\.org/i.test(t));
-  if (orgHits.length) fail('domain hygiene', 'buyrobruncheats.org leftover in robots/llms/sitemap/home');
-  else if (!/https:\/\/buyrobruncheats\.net\//.test(llms)) fail('domain hygiene', 'llms.txt missing https://buyrobruncheats.net/');
-  else if (!/rel="canonical"\s+href="https:\/\/buyrobruncheats\.net\/"/.test(home)) {
+  const orgHits = [robots, llms, smBlob, home].filter((t) => /buydeltaforcecheats\.org/i.test(t));
+  if (orgHits.length) fail('domain hygiene', 'buydeltaforcecheats.org leftover in robots/llms/sitemap/home');
+  else if (!/https:\/\/buydeltaforcecheats\.net\//.test(llms)) fail('domain hygiene', 'llms.txt missing https://deltaforce-cheats.net/');
+  else if (!/rel="canonical"\s+href="https:\/\/buydeltaforcecheats\.net\/"/.test(home)) {
     fail('domain hygiene', 'homepage canonical missing/incorrect');
-  } else if (!/hreflang="en"\s+href="https:\/\/buyrobruncheats\.net\/"/.test(home)) {
+  } else if (!/hreflang="en"\s+href="https:\/\/buydeltaforcecheats\.net\/"/.test(home)) {
     fail('domain hygiene', 'homepage hreflang en missing/incorrect');
-  } else if (!/hreflang="x-default"\s+href="https:\/\/buyrobruncheats\.net\/"/.test(home)) {
+  } else if (!/hreflang="x-default"\s+href="https:\/\/buydeltaforcecheats\.net\/"/.test(home)) {
     fail('domain hygiene', 'homepage hreflang x-default missing/incorrect');
-  } else if (!/href="https:\/\/buyrobruncheats\.net\/sitemap-index\.xml"/.test(home)) {
+  } else if (!/href="https:\/\/buydeltaforcecheats\.net\/sitemap-index\.xml"/.test(home)) {
     fail('domain hygiene', 'homepage sitemap link must be absolute HTTPS');
   } else ok('domain hygiene: robots/llms/canonical/hreflang/sitemap HTTPS .net');
 }
@@ -140,21 +140,25 @@ if (!fs.existsSync(sitemapIndexPath)) {
 // 3) Affiliate / store links
 const checkoutFile = path.join(src, 'config/checkout-redirects.mjs');
 const redirectsFile = path.join(root, 'public/_redirects');
-const expectedCheats = 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Frobrun';
+const expectedCheats = 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fdelta-force-cheats';
 const expectedHwid = 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fhwid-spoofer';
 const expectedCloudDma = 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fcloud-dma';
 const expectedUgc = 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fugc';
-const expectedSkin = 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fskin-changer';
+const expectedSkin = 'https://zadeyo.com/go/QRH?to=%2Fproducts%2Fskin-changer-cheats';
 if (fs.existsSync(checkoutFile)) {
   const c = read(checkoutFile);
-  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'robrun checkout URL wrong');
+  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'deltaforce checkout URL wrong');
   else if (!c.includes(expectedHwid)) fail('Store/affiliate links', 'hwid checkout URL wrong');
-  else if (!c.includes(expectedCloudDma)) fail('Store/affiliate links', 'cloud-dma checkout URL wrong');
+  else if (!c.includes("cloudDma:")) fail('Store/affiliate links', 'cloudDma checkout key missing');
+  else if (!c.includes("'/go/cloud-dma'")) fail('Store/affiliate links', 'missing /go/cloud-dma checkout');
+  else if (!c.includes("'/go/external-loader', CHECKOUT_URLS.cloudDma")) {
+    fail('Store/affiliate links', 'legacy /go/external-loader must redirect to Cloud DMA');
+  } else if (!c.includes(expectedCloudDma)) fail('Store/affiliate links', 'cloud-dma checkout URL wrong');
   else if (!c.includes(expectedUgc)) fail('Store/affiliate links', 'ugc checkout URL wrong');
   else if (!c.includes(expectedSkin)) fail('Store/affiliate links', 'skin-changer checkout URL wrong');
   else if (c.includes('levocheats.com') || c.includes('sf=levo')) fail('Store/affiliate links', 'Levo affiliate still present');
-  else if (!c.includes("'/go/robrun'")) fail('Store/affiliate links', 'missing /go/robrun checkout');
-  else ok('Checkout redirect config targets Zadeyo robrun + utilities');
+  else if (!c.includes("'/go/deltaforce'")) fail('Store/affiliate links', 'missing /go/deltaforce checkout');
+  else ok('Checkout redirect config targets Zadeyo deltaforce + utilities');
 } else {
   fail('Store/affiliate links', 'checkout-redirects.mjs missing');
 }
@@ -165,20 +169,26 @@ if (fs.existsSync(redirectsFile)) {
     fail('Store/affiliate links', '_redirects must not use absolute source URLs (CF Workers)');
   } else if (ruleLines.length > 100) {
     fail('Store/affiliate links', `_redirects has ${ruleLines.length} rules (CF max 100)`);
-  } else if (!r.includes('%2Fproducts%2Frobrun')) fail('Store/affiliate links', '_redirects missing zadeyo robrun');
+  } else if (!r.includes('%2Fproducts%2Fdelta-force-cheats')) fail('Store/affiliate links', '_redirects missing zadeyo delta-force-cheats');
   else if (!r.includes('%2Fproducts%2Fhwid-spoofer')) fail('Store/affiliate links', '_redirects missing hwid');
-  else if (r.includes('levocheats.com') || r.includes('sf=levo')) fail('Store/affiliate links', '_redirects still points to Levo');
-  else if (!r.includes('/cheats/lite/ /products/robrun-cheat/elite/ 301')) {
+  else if (!r.includes('/go/cloud-dma/')) fail('Store/affiliate links', '_redirects missing /go/cloud-dma/');
+  else if (
+    r.includes('/go/external-loader/') &&
+    !r.match(/\/go\/external-loader\/\s+\S*cloud-dma/)
+  ) {
+    fail('Store/affiliate links', '_redirects /go/external-loader must target cloud-dma');
+  } else if (r.includes('levocheats.com') || r.includes('sf=levo')) fail('Store/affiliate links', '_redirects still points to Levo');
+  else if (!r.includes('/cheats/lite/ /products/deltaforce-cheats/elite/ 301')) {
     fail('Store/affiliate links', '_redirects lite must 301 to Elite');
-  } else if (!r.includes('/cheats/pro/ /products/robrun-cheat/elite/ 301')) {
+  } else if (!r.includes('/cheats/pro/ /products/deltaforce-cheats/elite/ 301')) {
     fail('Store/affiliate links', '_redirects pro must 301 to Elite');
-  } else if (!r.includes('/go/robrun/ ') || !r.includes(' 302')) {
+  } else if (!r.includes('/go/deltaforce/ ') || !r.includes(' 302')) {
     fail('Store/affiliate links', '_redirects /go/ must be 302-only (no HTML bridge)');
   } else ok(`public/_redirects OK (${ruleLines.length} rules, relative sources)`);
 }
 const goBridge = path.join(dist, 'go');
 if (fs.existsSync(goBridge)) {
-  fail('Store/affiliate links', 'dist/go HTML bridge present — /go must be 302-only');
+  fail('Store/affiliate links', 'dist/go HTML bridge present , /go must be 302-only');
 } else {
   ok('/go has no HTML bridge in dist (302-only)');
 }
@@ -188,7 +198,7 @@ const forbidden = [
   /\bFacepunch\b/,
   /\bDeadlock\b/,
   /\bdeadlockcheat\.net\b/i,
-  /\brobruncheat\.net\b/i,
+  /\bdeltaforcecheat\.net\b/i,
   /\bFC\s*27\b/,
   /\bfc27-cheats\b/i,
   /\bWar Thunder\b/i,
@@ -232,10 +242,10 @@ for (const file of srcFiles) {
 if (leftoverHits.length) fail('Copy is original', leftoverHits.slice(0, 8).join('; '));
 else ok('No placeholder / wrong-game leftovers in user-facing src');
 
-// 5) Desktop/mobile structural sanity — key pages exist
+// 5) Desktop/mobile structural sanity , key pages exist
 const mustExist = [
   'index.html',
-  path.join('products', 'robrun-cheat', 'index.html'),
+  path.join('products', 'deltaforce-cheats', 'index.html'),
   path.join('blog', 'index.html'),
   path.join('faq', 'index.html'),
   path.join('support', 'index.html'),
@@ -303,7 +313,7 @@ const primary = htmlFiles.filter((f) => {
     rel === 'support/index.html' ||
     rel === 'reviews/index.html' ||
     rel === 'blog/index.html' ||
-    rel === 'products/robrun-cheat/index.html' ||
+    rel === 'products/deltaforce-cheats/index.html' ||
     rel === 'about/index.html' ||
     rel === 'privacy/index.html' ||
     rel === 'terms/index.html'
@@ -343,26 +353,26 @@ for (const file of astroFiles) {
 if (emptyAlt) fail('Images compressed + alt', `${emptyAlt} ResponsiveImage empty alt(s)`);
 else ok('No empty ResponsiveImage alt attributes detected');
 
-// 8) Critical robrun cheats SEO guards
+// 8) Critical deltaforce cheats SEO guards
 const homeHtml = path.join(dist, 'index.html');
 if (fs.existsSync(homeHtml)) {
   const home = read(homeHtml);
   const title = (home.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /Rob Run Cheats|Rob Run Cheats|ROB RUN/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing Rob Run Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing Rob Run Cheats brand: ${h1}`);
-  else ok('Homepage title + H1 contain Rob Run Cheats');
+  const hasBrand = (s) => /Delta Force Cheats|Delta Force Cheats|Delta Force/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing Delta Force Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing Delta Force Cheats brand: ${h1}`);
+  else ok('Homepage title + H1 contain Delta Force Cheats');
 }
-const hubHtml = path.join(dist, 'products', 'robrun-cheat', 'index.html');
+const hubHtml = path.join(dist, 'products', 'deltaforce-cheats', 'index.html');
 if (fs.existsSync(hubHtml)) {
   const hub = read(hubHtml);
   const title = (hub.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (hub.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /Rob Run Cheats|Rob Run Cheats|ROB RUN/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing Rob Run Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing Rob Run Cheats brand: ${h1}`);
-  else ok('Products hub title + H1 contain Rob Run Cheats');
+  const hasBrand = (s) => /Delta Force Cheats|Delta Force Cheats|Delta Force/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing Delta Force Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing Delta Force Cheats brand: ${h1}`);
+  else ok('Products hub title + H1 contain Delta Force Cheats');
 }
 const sitemap0 = path.join(dist, 'sitemap-0.xml');
 if (fs.existsSync(sitemap0)) {
@@ -397,14 +407,14 @@ else if (!/run_worker_first\s*=\s*true/.test(read(wranglerFile))) {
   fail('Host 301 worker', 'wrangler.toml must set assets.run_worker_first = true');
 } else ok('Cloudflare Worker host redirect entry wired');
 if (fs.existsSync(path.join(dist, 'blog', 'patch-day', 'index.html')) &&
-    fs.existsSync(path.join(dist, 'blog', 'eac-error', 'index.html'))) {
-  ok('patch-day and eac-error blog pages built');
+    fs.existsSync(path.join(dist, 'blog', 'ace-error', 'index.html'))) {
+  ok('patch-day and ace-error blog pages built');
 } else {
-  fail('Slug rename', 'patch-day / eac-error pages missing from dist');
+  fail('Slug rename', 'patch-day / ace-error pages missing from dist');
 }
 
 // Summary
-console.log('\n—— QA checklist summary ——');
+console.log('\n, QA checklist summary ,');
 console.log(`Passed: ${passes.length}`);
 console.log(`Failed: ${failures.length}`);
 if (failures.length) {

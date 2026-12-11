@@ -1,6 +1,12 @@
 # Static Astro site → Cloudflare Worker + assets.
 # Worker 301s legacy/www/http to https://deltaforce-cheats.net; assets serve dist/.
 # run_worker_first is required so host redirects run before index.html is served.
+#
+# Cloudflare dashboard Git setup (IMPORTANT):
+# 1) Workers & Pages → Create application → Import a repository (NEW Worker)
+# 2) Deploy command MUST be: npx wrangler deploy
+#    (Do NOT use "npx wrangler versions upload" — that fails until the Worker exists)
+# 3) Worker / project name MUST be exactly: deltaforce-cheets
 name = "deltaforce-cheets"
 main = "src/worker.ts"
 compatibility_date = "2026-10-26"
